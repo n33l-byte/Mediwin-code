@@ -1,0 +1,36 @@
+# PRD — Dr. Rohit Bhagat · Mediwin Hospital Website
+
+## Original Problem Statement
+Build a 4-page website for Dr. Rohit Bhagat (physician & cardiologist, Mediwin Hospital, Raj Nagar, Ghaziabad) using all info from his Google Business listing: 5.0 rating / 202 reviews, address (12/73, Block 12, Raj Nagar, Ghaziabad, UP 201002), phone 089214 93297, open 24 hours, specialities (diabetes, hypertension, heart disease, heart failure, thyroid, infectious diseases, general medicine, preventive cardiology), and patient review quotes.
+
+## User Choices
+- Pages: Home, About Doctor, Services/Treatments, Contact
+- Appointment booking form (name, phone, date, concern) saved to database
+- Design: clean medical white/teal, calm and trustworthy; Awwwards-level motion (kinetic hero, ECG line animation, lenis smooth scroll, editorial marquee, framer-motion reveals)
+
+## User Personas
+- Patients in Ghaziabad seeking a cardiologist/physician (often mobile, want to call or book fast)
+- Family members researching the doctor's credentials and reviews before booking
+- Referring visitors from the Google Business listing
+
+## Architecture
+- Frontend: React 19 + react-router-dom 7, Tailwind, framer-motion, lenis, react-fast-marquee, shadcn/ui, sonner. Fonts: Cabinet Grotesk (display) + Manrope (body)
+- Backend: FastAPI, MongoDB (motor). Routes: GET /api/, POST /api/appointments, GET /api/appointments
+- DB collection: appointments (id uuid, name, phone, date, concern, message, created_at)
+
+## Implemented (2026-08-03)
+- 4 routes: / (kinetic hero with masked line reveal, ECG SVG draw animation, parallax portrait, marquee, manifesto chapters, services teaser, reviews, appointment form), /about, /services (bento grid of 9 treatments), /contact (details, form, embedded Google Map)
+- Appointment form posts to MongoDB with success/error toasts
+- All GMB data integrated: rating, reviews, address, phone, 24-hour hours, specialities, review quotes
+- data-testid attributes on all interactive elements
+
+## Backlog
+- P0: Admin view to see appointment requests (currently only via API GET /api/appointments)
+- P1: WhatsApp click-to-chat button; real doctor/hospital photos from the business
+- P1: Health tips/blog section (repurpose GMB posts: heart attack awareness, ECG, cholesterol)
+- P2: SEO schema markup (LocalBusiness/Physician), Hindi language toggle, SMS/email confirmation of appointments
+
+## Next Tasks
+1. Add WhatsApp floating button (+91 89214 93297)
+2. Build simple admin page for appointment list
+3. Replace stock portrait with real photos when provided

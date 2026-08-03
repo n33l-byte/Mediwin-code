@@ -1,0 +1,107 @@
+import { useState } from "react";
+import axios from "axios";
+import { toast } from "sonner";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+const CONCERNS = [
+    "Heart / Cardiology",
+    "Diabetes",
+    "Hypertension (BP)",
+    "Thyroid",
+    "Heart Failure",
+    "Fever / Infection",
+    "General Medicine",
+    "Preventive Check-up",
+];
+
+const inputCls =
+    "h-12 rounded-lg border-teal-900/15 bg-white focus-visible:ring-teal-700 font-medium";
+
+const AppointmentForm = ({ compact = false }) => {
+    const [form, setForm] = useState({ name: "", phone: "", date: "", concern: "", message: "" });
+    const [loading, setLoading] = useState(false);
+
+    const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+
+    const submit = async (e) => {
+        e.preventDefault();
+        if (!form.concern) {
+            toast.error("Please select a concern");
+            return;
+        }
+        setLoading(true);
+        try {
+            await axios.post(`${API}/appointments`, form);
+            toast.success("Appointment request received. We will call you shortly to confirm.");
+            setForm({ name: "", phone: "", date: "", concern: "", message: "" });
+        } catch (err) {
+            toast.error("Could not submit. Please call us at 089214 93297.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <form onSubmit={submit} className="space-y-5" data-testid="appointment-form">
+            <div className={compact ? "space-y-5" : "grid grid-cols-1 sm:grid-cols-2 gap-5"}>
+                <div className="space-y-2">
+                    <Label htmlFor="appt-name" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">Full Name</Label>
+                    <Input id="appt-name" data-testid="appointment-name-input" required placeholder="Your name"
+                        value={form.name} onChange={set("name")} className={inputCls} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="appt-phone" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">Phone</Label>
+                    <Input id="appt-phone" data-testid="appointment-phone-input" required type="tel" placeholder="Your phone number"
+                        value={form.phone} onChange={set("phone")} className={inputCls} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="appt-date" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">Preferred Date</Label>
+                    <Input id="appt-date" data-testid="appointment-date-input" required type="date"
+                        value={form.date} onChange={set("date")} className={inputCls} />
+                </div>
+                <div className="space-y-2">
+                    <Label className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">Concern</Label>
+                    <Select value={form.concern} onValueChange={(v) => setForm({ ...form, concern: v })}>
+                        <SelectTrigger data-testid="appointment-concern-select" className={inputCls}>
+                            <SelectValue placeholder="Select a concern" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {CONCERNS.map((c) => (
+                                <SelectItem key={c} value={c} data-testid={`concern-option-${c.toLowerCase().replace(/[^a-z]+/g, "-")}`}>
+                                    {c}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
+            </div>
+            <div className="space-y-2">
+                <Label htmlFor="appt-message" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">
+                    Anything we should know? <span className="text-slate-400 normal-case tracking-normal">(optional)</span>
+                </Label>
+                <Textarea id="appt-message" data-testid="appointment-message-input" rows={3}
+                    placeholder="Briefly describe your symptoms or query"
+                    value={form.message} onChange={set("message")}
+                    className="rounded-lg border-teal-900/15 bg-white focus-visible:ring-teal-700 font-medium" />
+            </div>
+            <button
+                type="submit"
+                disabled={loading}
+                data-testid="appointment-submit-button"
+                className="group inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] disabled:opacity-60 text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95"
+            >
+                {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+                Request Appointment
+                {!loading && <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />}
+            </button>
+        </form>
+    );
+};
+
+export default AppointmentForm;
