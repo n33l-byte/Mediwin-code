@@ -1,0 +1,111 @@
+{
+  "project_context": {
+    "name": "Dr. Rohit Bhagat - Mediwin Hospital",
+    "description": "A premium, 4-page medical website for a top-rated general physician and cardiologist in Ghaziabad. Must feature an Awwwards-level, clean medical aesthetic with white and deep teal tones, calm and trustworthy vibe, utilizing purposeful motion.",
+    "target_audience": "Patients seeking cardiology, diabetes, and general medicine treatments in Ghaziabad.",
+    "theme": "Light mode primarily, prioritizing clinical cleanliness with editorial sophistication. Calm, high-contrast, and trustworthy.",
+    "pages": ["Home", "About Doctor", "Services/Treatments", "Contact"]
+  },
+  "typography": {
+    "primary_font": "Cabinet Grotesk",
+    "secondary_font": "Manrope",
+    "strategy": "Avoid generic fonts like Inter/Roboto. Use Cabinet Grotesk for bold, kinetic, left-aligned editorial headings (tight tracking, leading-none). Use Manrope for highly legible, calm body text and UI elements. Implement extreme scale contrast (e.g., massive H1s paired with small, uppercase overlines).",
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl md:text-7xl font-black tracking-tighter leading-[0.9]",
+      "h2": "text-4xl sm:text-5xl font-extrabold tracking-tight leading-none",
+      "h3": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-teal-700",
+      "body": "text-base md:text-lg font-medium leading-relaxed text-slate-600"
+    }
+  },
+  "colors": {
+    "archetype": "ORGANIC & EARTHY mixed with SWISS HIGH-CONTRAST",
+    "palette": {
+      "background": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "primary": "#0F766E", 
+      "primary_hover": "#0D9488",
+      "primary_dark": "#042F2E",
+      "text_main": "#0B1515",
+      "text_muted": "#475569",
+      "accent": "#F0FDF4",
+      "border": "#E2E8F0"
+    },
+    "strategy": "Clinical but premium. Avoid flat pure white; use an off-white bone/slate tint for the background to make pure white content cards pop. Use deep, almost black-teal (#042F2E) for primary headings to ground the design. Use medium teal (#0F766E) strictly for CTAs, active states, and sparse accents."
+  },
+  "layouts_and_spacing": {
+    "strategy": "Asymmetric, left-aligned editorial layouts. Generous breathing room.",
+    "spacing_scale": "p-4, p-8, p-16, p-24, py-32",
+    "grids": {
+      "manifesto": "grid-cols-1 md:grid-cols-12 gap-12 items-start (numbers span 2, content spans 8)",
+      "services": "Bento-style grid: grid-cols-1 md:grid-cols-4 gap-6. Mix tall cards (row-span-2) with square cards. Never fill perfectly.",
+      "contact": "grid-cols-1 md:grid-cols-2 gap-16"
+    }
+  },
+  "visual_enhancers": {
+    "surfaces": "Minimalist. Use 1px subtle borders (border-teal-900/10) instead of heavy shadows. Cards should be flat, rectangular, with sharp or slightly rounded corners (rounded-xl max).",
+    "photography": "Treated deliberately. Use spotlight effects or clipped frames (e.g., arch shapes or sharp rectangles with offset borders). Photos must never look like cheap stock.",
+    "overlays": "If placing text over images, use gradient overlays from black/60 to transparent to preserve readability."
+  },
+  "motion_and_interactions": {
+    "scrolling": "MANDATORY: Use `lenis` for smooth momentum scrolling.",
+    "hero_animation": "Kinetic masked line-by-line reveal for the H1 using framer-motion. An SVG ECG heartbeat line drawing itself (stroke-dasharray animation) across the background or adjacent to the portrait.",
+    "marquee": "One slow editorial marquee using `react-fast-marquee`. Low contrast (pale teal bg, dark teal text), wide tracking, separated by subtle dots.",
+    "scroll_reveals": "Staggered fade-up (`translate-y-8` to `0`) and opacity reveals for all major sections as they enter the viewport.",
+    "micro_interactions": "Buttons should have a slight scale down on tap, hover states must shift background color and translate an inner arrow icon."
+  },
+  "components": {
+    "required_shadcn": ["button", "input", "textarea", "form", "select", "calendar", "popover", "card"],
+    "custom_components": [
+      "KineticHero (framer-motion text reveal)",
+      "ECGParallaxBackground (SVG line animation)",
+      "EditorialMarquee (react-fast-marquee)",
+      "ManifestoChapter (numbered list with sticky scroll)",
+      "BentoServicesGrid"
+    ]
+  },
+  "images": {
+    "doctor_portraits": [
+      {
+        "url": "https://images.unsplash.com/photo-1637059824899-a441006a6875?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBkb2N0b3IlMjBwb3J0cmFpdCUyMGhvc3BpdGFsfGVufDB8fHx8MTc4NTcxOTI0NHww&ixlib=rb-4.1.0&q=85",
+        "category": "Hero / About",
+        "description": "Doctor standing with arms crossed, exuding trust and authority. Use in Hero section or About page."
+      }
+    ],
+    "hospital_exterior": [
+      {
+        "url": "https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Contact / Location",
+        "description": "Modern hospital entrance. Use for the Mediwin Hospital location block."
+      }
+    ],
+    "medical_abstract": [
+      {
+        "url": "https://images.pexels.com/photos/6203473/pexels-photo-6203473.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Services Background",
+        "description": "ECG graph on a grid background. Good for cardiology service card."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1513224502586-d1e602410265?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxlY2clMjBtZWRpY2FsJTIwZXF1aXBtZW50JTIwY2xlYW58ZW58MHx8fHwxNzg1NzE5MjQ0fDA&ixlib=rb-4.1.0&q=85",
+        "category": "Treatments",
+        "description": "Clean ECG monitor for diagnostic services context."
+      }
+    ]
+  },
+  "accessibility": {
+    "contrast": "Ensure all text on colored backgrounds meets APCA standards. Teal text on pale green or white must be heavily saturated/dark.",
+    "testing": "All interactive elements (buttons, form inputs, booking submission) MUST include `data-testid` attributes (e.g., `data-testid=\"book-appointment-btn\"`)."
+  },
+  "instructions_to_main_agent": [
+    "Do not use generic centralized layouts. Maintain left-aligned editorial structure.",
+    "Implement `lenis` for smooth scrolling in the main App wrapper.",
+    "Build the 4 pages (Home, About, Services, Contact) using React Router if necessary, or as a single-page scrolling experience if it fits better, but the prompt asks for a '4 page website', so implement distinct routes.",
+    "For the Hero, use framer-motion to create a staggered, line-by-line reveal of the H1 text by wrapping lines in overflow-hidden spans.",
+    "Integrate an SVG ECG line that draws itself using framer-motion `pathLength` animation in the hero background.",
+    "Use standard Tailwind classes. Avoid writing custom CSS in index.css unless absolutely necessary.",
+    "For the booking form, use Shadcn UI elements (Input, Calendar via Popover, Select, Button) to ensure accessibility, but style them to match the clean medical theme (square corners or slight radius, subtle borders).",
+    "Never use generic placeholder images; use the provided image URLs.",
+    "Do not use Inter or Roboto. Update index.html or Google Fonts import to pull 'Cabinet Grotesk' (or similar like 'Space Grotesk'/'Syne' if Cabinet isn't on Google Fonts. If Google Fonts is required, use 'Outfit' or 'Epilogue' for H1 and 'Manrope' for body)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": "Avoid 'AI slop' aesthetics (no purple gradients, no centered generic blocks, no emoji icons). Use lucide-react for icons. Create depth with 1px borders and layered negative space rather than heavy drop shadows. Ensure micro-interactions on every button and card (e.g., slight hover scales, color shifts). All interactive elements must have data-testid attributes."
+}
