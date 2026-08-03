@@ -25,10 +25,13 @@ Build a 4-page website for Dr. Rohit Bhagat (physician & cardiologist, Mediwin H
 - data-testid attributes on all interactive elements
 
 - Floating WhatsApp chat button (wa.me/+918921493297 with prefilled booking message) on all pages (2026-08-03)
+- Staff auth (JWT httpOnly cookie, bcrypt, seeded admin) + private /admin login and /admin/dashboard appointments list; GET /api/appointments now protected (2026-08-03)
+- Health Tips section on Home — 6 cards repurposed from GMB posts (heart attack signs, cardiac arrest vs heart attack, ECG, cholesterol, daily care) (2026-08-03)
+- Authentic details added from doctor directories: 9+ years experience, DMC registration DMCR/6776, OPD timings on Contact page (2026-08-03)
+- Real photos: searched eka.care/secondmedic/mediwinhospital.in — no real photo of Dr. Bhagat publicly available (only generic placeholders); stock portraits retained until user uploads real ones
 
 ## Backlog
-- P0: Admin view to see appointment requests (currently only via API GET /api/appointments)
-- P1: Real doctor/hospital photos from the business
+- P1: Real doctor/hospital photos from the business (user must upload)
 - P1: Health tips/blog section (repurpose GMB posts: heart attack awareness, ECG, cholesterol)
 - P2: SEO schema markup (LocalBusiness/Physician), Hindi language toggle, SMS/email confirmation of appointments
 

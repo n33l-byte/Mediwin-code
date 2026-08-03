@@ -1,0 +1,83 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import { HeartPulse, Loader2, ArrowRight } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+const formatError = (detail) => {
+    if (detail == null) return "Something went wrong. Please try again.";
+    if (typeof detail === "string") return detail;
+    if (Array.isArray(detail)) return detail.map((e) => e?.msg || "").filter(Boolean).join(" ");
+    return String(detail);
+};
+
+const AdminLogin = () => {
+    const [form, setForm] = useState({ email: "", password: "" });
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+    const { setUser } = useAuth();
+    const navigate = useNavigate();
+
+    const submit = async (e) => {
+        e.preventDefault();
+        setError("");
+        setLoading(true);
+        try {
+            const { data } = await axios.post(`${API}/auth/login`, form, { withCredentials: true });
+            setUser(data);
+            navigate("/admin/dashboard");
+        } catch (err) {
+            setError(formatError(err.response?.data?.detail));
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <main className="min-h-screen flex items-center justify-center px-6 pt-20" data-testid="admin-login-page">
+            <div className="w-full max-w-md">
+                <div className="flex items-center gap-3 mb-10">
+                    <span className="w-12 h-12 rounded-full bg-[#042F2E] text-white flex items-center justify-center">
+                        <HeartPulse className="w-6 h-6" />
+                    </span>
+                    <div>
+                        <p className="font-display text-2xl font-bold tracking-tight text-[#042F2E]">Staff Login</p>
+                        <p className="text-xs uppercase tracking-[0.18em] text-teal-700 font-semibold">Mediwin Hospital</p>
+                    </div>
+                </div>
+
+                <form onSubmit={submit} className="bg-white border border-teal-900/10 rounded-2xl p-8 space-y-5" data-testid="admin-login-form">
+                    <div className="space-y-2">
+                        <Label htmlFor="admin-email" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">Email</Label>
+                        <Input id="admin-email" data-testid="admin-email-input" type="email" required
+                            placeholder="staff@mediwinhospital.in" value={form.email}
+                            onChange={(e) => setForm({ ...form, email: e.target.value })}
+                            className="h-12 rounded-lg border-teal-900/15 focus-visible:ring-teal-700 font-medium" />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="admin-password" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">Password</Label>
+                        <Input id="admin-password" data-testid="admin-password-input" type="password" required
+                            placeholder="••••••••" value={form.password}
+                            onChange={(e) => setForm({ ...form, password: e.target.value })}
+                            className="h-12 rounded-lg border-teal-900/15 focus-visible:ring-teal-700 font-medium" />
+                    </div>
+                    {error && (
+                        <p className="text-sm font-semibold text-red-600" data-testid="admin-login-error">{error}</p>
+                    )}
+                    <button type="submit" disabled={loading} data-testid="admin-login-submit"
+                        className="group w-full inline-flex items-center justify-center gap-2 bg-teal-700 hover:bg-[#042F2E] disabled:opacity-60 text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95">
+                        {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+                        Sign In
+                        {!loading && <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />}
+                    </button>
+                </form>
+            </div>
+        </main>
+    );
+};
+
+export default AdminLogin;

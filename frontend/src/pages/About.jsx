@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, GraduationCap, Hospital, Award, Star } from "lucide-react";
+import { ArrowRight, GraduationCap, Hospital, Award, Star, BadgeCheck } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import ECGLine from "@/components/ECGLine";
 
@@ -10,9 +10,11 @@ const CREDENTIALS = [
     { icon: GraduationCap, title: "MBBS, MD", text: "Doctor of Medicine in General / Internal Medicine." },
     { icon: Hospital, title: "Mediwin Hospital", text: "Director & Head — Department of Medicine and Cardiology, Raj Nagar, Ghaziabad." },
     { icon: Award, title: "Preventive Cardiology", text: "Special expertise in cardiology and preventive heart care." },
+    { icon: BadgeCheck, title: "DMC Registered", text: "Registered medical practitioner — Delhi Medical Council, Reg. No. DMCR/6776." },
 ];
 
 const STATS = [
+    { value: "9+", label: "Years of experience" },
     { value: "5.0", label: "Google rating" },
     { value: "202", label: "Patient reviews" },
     { value: "24×7", label: "Hospital hours" },
@@ -95,7 +97,7 @@ const About = () => {
                     </blockquote>
                 </Reveal>
 
-                <div className="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div className="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-6">
                     {STATS.map((s, i) => (
                         <Reveal key={s.label} delay={i * 0.08}>
                             <div className="bg-white border border-teal-900/10 rounded-xl p-8" data-testid={`about-stat-${i}`}>

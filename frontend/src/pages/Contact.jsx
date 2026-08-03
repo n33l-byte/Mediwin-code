@@ -65,7 +65,10 @@ const Contact = () => {
                                     </span>
                                     <div>
                                         <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 mb-1">Hours</p>
-                                        <p className="font-semibold text-[#042F2E]" data-testid="contact-hours">Open 24 hours · All days</p>
+                                        <p className="font-semibold text-[#042F2E]" data-testid="contact-hours">Hospital open 24 hours · All days</p>
+                                        <p className="mt-1 text-sm font-medium text-slate-600" data-testid="contact-opd-hours">
+                                            OPD consultations: Mon–Fri 10 AM–1 PM &amp; 5–7 PM · Sun 10 AM–1 PM
+                                        </p>
                                     </div>
                                 </li>
                             </ul>

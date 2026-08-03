@@ -1,0 +1,118 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import { CalendarDays, LogOut, Phone, RefreshCw, Users } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+const AdminDashboard = () => {
+    const [appointments, setAppointments] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const { setUser } = useAuth();
+    const navigate = useNavigate();
+
+    const load = async () => {
+        setLoading(true);
+        try {
+            const { data } = await axios.get(`${API}/appointments`, { withCredentials: true });
+            setAppointments(data.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)));
+        } catch {
+            setAppointments([]);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        load();
+    }, []);
+
+    const logout = async () => {
+        await axios.post(`${API}/auth/logout`, {}, { withCredentials: true });
+        setUser(false);
+        navigate("/admin");
+    };
+
+    return (
+        <main className="pt-32 md:pt-36 pb-24 min-h-screen" data-testid="admin-dashboard">
+            <div className="max-w-7xl mx-auto px-6 md:px-10">
+                <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+                    <div>
+                        <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-4">Staff Dashboard</p>
+                        <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-none text-[#042F2E]" data-testid="dashboard-heading">
+                            Appointment Requests
+                        </h1>
+                    </div>
+                    <div className="flex gap-3">
+                        <button onClick={load} data-testid="dashboard-refresh-button"
+                            className="inline-flex items-center gap-2 border border-teal-900/20 hover:border-teal-700 text-[#042F2E] font-bold px-5 py-3 rounded-full transition-colors active:scale-95">
+                            <RefreshCw className="w-4 h-4" /> Refresh
+                        </button>
+                        <button onClick={logout} data-testid="dashboard-logout-button"
+                            className="inline-flex items-center gap-2 bg-[#042F2E] hover:bg-teal-700 text-white font-bold px-5 py-3 rounded-full transition-colors active:scale-95">
+                            <LogOut className="w-4 h-4" /> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+                    <div className="bg-white border border-teal-900/10 rounded-xl p-8" data-testid="dashboard-stat-total">
+                        <Users className="w-6 h-6 text-teal-700 mb-4" />
+                        <p className="font-display text-5xl font-black tracking-tighter text-teal-700">{appointments.length}</p>
+                        <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Total requests</p>
+                    </div>
+                    <div className="bg-white border border-teal-900/10 rounded-xl p-8" data-testid="dashboard-stat-latest">
+                        <CalendarDays className="w-6 h-6 text-teal-700 mb-4" />
+                        <p className="font-display text-2xl font-bold tracking-tight text-[#042F2E]">
+                            {appointments[0] ? new Date(appointments[0].created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "—"}
+                        </p>
+                        <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Latest request</p>
+                    </div>
+                </div>
+
+                {loading ? (
+                    <p className="text-slate-500 font-medium" data-testid="dashboard-loading">Loading appointments…</p>
+                ) : appointments.length === 0 ? (
+                    <div className="bg-white border border-teal-900/10 rounded-xl p-16 text-center" data-testid="dashboard-empty">
+                        <p className="font-display text-2xl font-bold text-[#042F2E]">No appointment requests yet</p>
+                        <p className="mt-2 text-sm text-slate-500 font-medium">New requests from the website will appear here.</p>
+                    </div>
+                ) : (
+                    <div className="space-y-4" data-testid="dashboard-appointments-list">
+                        {appointments.map((a) => (
+                            <div key={a.id} className="bg-white border border-teal-900/10 rounded-xl p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-center hover:border-teal-700/40 transition-colors"
+                                data-testid={`appointment-row-${a.id}`}>
+                                <div className="md:col-span-3">
+                                    <p className="font-display text-xl font-bold tracking-tight text-[#042F2E]">{a.name}</p>
+                                    <a href={`tel:${a.phone}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-[#042F2E]">
+                                        <Phone className="w-3.5 h-3.5" /> {a.phone}
+                                    </a>
+                                </div>
+                                <div className="md:col-span-3">
+                                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Concern</p>
+                                    <p className="font-semibold text-[#042F2E]">{a.concern}</p>
+                                </div>
+                                <div className="md:col-span-2">
+                                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Preferred date</p>
+                                    <p className="font-semibold text-[#042F2E]">{a.date}</p>
+                                </div>
+                                <div className="md:col-span-3">
+                                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Note</p>
+                                    <p className="text-sm font-medium text-slate-600">{a.message || "—"}</p>
+                                </div>
+                                <div className="md:col-span-1 md:text-right">
+                                    <p className="text-xs font-semibold text-slate-400">
+                                        {new Date(a.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </main>
+    );
+};
+
+export default AdminDashboard;

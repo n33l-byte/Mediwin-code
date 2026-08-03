@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Star, Quote, HeartPulse, ShieldCheck, Droplets, Gauge } from "lucide-react";
 import KineticHero from "@/components/KineticHero";
 import EditorialMarquee from "@/components/EditorialMarquee";
+import HealthTips from "@/components/HealthTips";
 import { Reveal } from "@/components/Reveal";
 import AppointmentForm from "@/components/AppointmentForm";
 
@@ -185,6 +186,8 @@ const Home = () => {
                     </div>
                 </div>
             </section>
+
+            <HealthTips />
 
             {/* Appointment */}
             <section className="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32" data-testid="home-appointment-section">
