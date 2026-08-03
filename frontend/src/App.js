@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
@@ -45,6 +46,7 @@ function App() {
                     <Route path="/contact" element={<Contact />} />
                 </Routes>
                 <Footer />
+                <WhatsAppButton />
                 <Toaster position="top-center" richColors />
             </BrowserRouter>
         </div>

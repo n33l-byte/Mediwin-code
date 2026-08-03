@@ -24,9 +24,11 @@ Build a 4-page website for Dr. Rohit Bhagat (physician & cardiologist, Mediwin H
 - All GMB data integrated: rating, reviews, address, phone, 24-hour hours, specialities, review quotes
 - data-testid attributes on all interactive elements
 
+- Floating WhatsApp chat button (wa.me/+918921493297 with prefilled booking message) on all pages (2026-08-03)
+
 ## Backlog
 - P0: Admin view to see appointment requests (currently only via API GET /api/appointments)
-- P1: WhatsApp click-to-chat button; real doctor/hospital photos from the business
+- P1: Real doctor/hospital photos from the business
 - P1: Health tips/blog section (repurpose GMB posts: heart attack awareness, ECG, cholesterol)
 - P2: SEO schema markup (LocalBusiness/Physician), Hindi language toggle, SMS/email confirmation of appointments
 
