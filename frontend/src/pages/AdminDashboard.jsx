@@ -6,6 +6,13 @@ import { useAuth } from "@/context/AuthContext";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
+const STATUS_STYLES = {
+    new: "bg-amber-100 text-amber-800",
+    confirmed: "bg-teal-100 text-teal-800",
+    done: "bg-slate-200 text-slate-600",
+};
+const STATUS_LABELS = { new: "New", confirmed: "Confirmed", done: "Done" };
+
 const AdminDashboard = () => {
     const [appointments, setAppointments] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -27,6 +34,13 @@ const AdminDashboard = () => {
     useEffect(() => {
         load();
     }, []);
+
+    const markStatus = async (id, status) => {
+        try {
+            const { data } = await axios.patch(`${API}/appointments/${id}/status`, { status }, { withCredentials: true });
+            setAppointments((prev) => prev.map((a) => (a.id === id ? { ...a, status: data.status } : a)));
+        } catch {}
+    };
 
     const logout = async () => {
         await axios.post(`${API}/auth/logout`, {}, { withCredentials: true });
@@ -89,7 +103,7 @@ const AdminDashboard = () => {
                                         <Phone className="w-3.5 h-3.5" /> {a.phone}
                                     </a>
                                 </div>
-                                <div className="md:col-span-3">
+                                <div className="md:col-span-2">
                                     <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Concern</p>
                                     <p className="font-semibold text-[#042F2E]">{a.concern}</p>
                                 </div>
@@ -97,14 +111,26 @@ const AdminDashboard = () => {
                                     <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Preferred date</p>
                                     <p className="font-semibold text-[#042F2E]">{a.date}</p>
                                 </div>
-                                <div className="md:col-span-3">
+                                <div className="md:col-span-2">
                                     <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Note</p>
                                     <p className="text-sm font-medium text-slate-600">{a.message || "—"}</p>
                                 </div>
-                                <div className="md:col-span-1 md:text-right">
-                                    <p className="text-xs font-semibold text-slate-400">
-                                        {new Date(a.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
-                                    </p>
+                                <div className="md:col-span-3 flex flex-wrap items-center gap-2 md:justify-end">
+                                    <span className={`text-xs font-bold px-3 py-1.5 rounded-full ${STATUS_STYLES[a.status || "new"]}`} data-testid={`appointment-status-${a.id}`}>
+                                        {STATUS_LABELS[a.status || "new"]}
+                                    </span>
+                                    {(a.status || "new") === "new" && (
+                                        <button onClick={() => markStatus(a.id, "confirmed")} data-testid={`appointment-confirm-${a.id}`}
+                                            className="text-xs font-bold px-3 py-1.5 rounded-full bg-teal-700 text-white hover:bg-[#042F2E] transition-colors active:scale-95">
+                                            Confirm
+                                        </button>
+                                    )}
+                                    {a.status === "confirmed" && (
+                                        <button onClick={() => markStatus(a.id, "done")} data-testid={`appointment-done-${a.id}`}
+                                            className="text-xs font-bold px-3 py-1.5 rounded-full border border-teal-900/20 text-[#042F2E] hover:border-teal-700 transition-colors active:scale-95">
+                                            Mark Done
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         ))}

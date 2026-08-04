@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useLang } from "@/context/LanguageContext";
 
 const WhatsAppIcon = ({ className = "" }) => (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -6,7 +7,9 @@ const WhatsAppIcon = ({ className = "" }) => (
     </svg>
 );
 
-const WhatsAppButton = () => (
+const WhatsAppButton = () => {
+    const { t } = useLang();
+    return (
     <motion.a
         href="https://wa.me/918921493297?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Rohit%20Bhagat."
         target="_blank"
@@ -21,13 +24,14 @@ const WhatsAppButton = () => (
         className="fixed bottom-6 right-6 z-50 group flex items-center gap-3"
     >
         <span className="hidden md:block opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 bg-[#042F2E] text-white text-xs font-bold px-4 py-2 rounded-full pointer-events-none">
-            Chat with the clinic
+            {t("wa.label")}
         </span>
         <span className="relative w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-lg shadow-[#25D366]/30">
             <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-20" aria-hidden="true" />
             <WhatsAppIcon className="relative w-7 h-7" />
         </span>
     </motion.a>
-);
+    );
+};
 
 export default WhatsAppButton;

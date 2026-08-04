@@ -1,18 +1,20 @@
 import { Phone, MapPin, Clock, Navigation } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import AppointmentForm from "@/components/AppointmentForm";
+import { useLang } from "@/context/LanguageContext";
 
 const HOSPITAL_IMG =
     "https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940";
 
 const Contact = () => {
+    const { t } = useLang();
     return (
         <main className="pt-32 md:pt-40" data-testid="contact-page">
             <section className="max-w-7xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
                 <Reveal>
-                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-8">Contact &amp; Appointments</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-8">{t("ct.overline")}</p>
                     <h1 className="font-display font-black tracking-tighter leading-[0.9] text-[#042F2E] text-5xl sm:text-6xl lg:text-7xl max-w-3xl" data-testid="contact-heading">
-                        We’re here. Around the clock.
+                        {t("ct.heading")}
                     </h1>
                 </Reveal>
 
@@ -33,7 +35,7 @@ const Contact = () => {
                                         <MapPin className="w-5 h-5 text-teal-700" />
                                     </span>
                                     <div>
-                                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 mb-1">Address</p>
+                                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 mb-1">{t("ct.address")}</p>
                                         <p className="font-semibold text-[#042F2E] leading-relaxed" data-testid="contact-address">
                                             Mediwin Hospital, 12/73, Block 12, Raj Nagar,<br />Ghaziabad, Uttar Pradesh 201002
                                         </p>
@@ -43,7 +45,7 @@ const Contact = () => {
                                             data-testid="contact-directions-link"
                                             className="group mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-teal-700 hover:text-[#042F2E] transition-colors"
                                         >
-                                            <Navigation className="w-3.5 h-3.5" /> Get directions
+                                            <Navigation className="w-3.5 h-3.5" /> {t("ct.directions")}
                                         </a>
                                     </div>
                                 </li>
@@ -52,7 +54,7 @@ const Contact = () => {
                                         <Phone className="w-5 h-5 text-teal-700" />
                                     </span>
                                     <div>
-                                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 mb-1">Phone</p>
+                                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 mb-1">{t("ct.phone")}</p>
                                         <a href="tel:+918921493297" data-testid="contact-phone"
                                             className="font-display text-2xl font-bold tracking-tight text-[#042F2E] hover:text-teal-700 transition-colors">
                                             +91 89214 93297
@@ -64,10 +66,10 @@ const Contact = () => {
                                         <Clock className="w-5 h-5 text-teal-700" />
                                     </span>
                                     <div>
-                                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 mb-1">Hours</p>
-                                        <p className="font-semibold text-[#042F2E]" data-testid="contact-hours">Hospital open 24 hours · All days</p>
+                                        <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 mb-1">{t("ct.hours")}</p>
+                                        <p className="font-semibold text-[#042F2E]" data-testid="contact-hours">{t("ct.hoursValue")}</p>
                                         <p className="mt-1 text-sm font-medium text-slate-600" data-testid="contact-opd-hours">
-                                            OPD consultations: Mon–Fri 10 AM–1 PM &amp; 5–7 PM · Sun 10 AM–1 PM
+                                            {t("ct.opd")}
                                         </p>
                                     </div>
                                 </li>
@@ -77,8 +79,8 @@ const Contact = () => {
 
                     <Reveal delay={0.15}>
                         <div className="bg-white border border-teal-900/10 rounded-2xl p-8 md:p-10">
-                            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#042F2E] mb-2">Request an appointment</h2>
-                            <p className="text-sm font-medium text-slate-600 mb-8">We’ll call you back to confirm your slot.</p>
+                            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#042F2E] mb-2">{t("ct.formTitle")}</h2>
+                            <p className="text-sm font-medium text-slate-600 mb-8">{t("ct.formSub")}</p>
                             <AppointmentForm compact />
                         </div>
                     </Reveal>

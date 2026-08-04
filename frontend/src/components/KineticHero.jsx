@@ -3,12 +3,15 @@ import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Star, Phone } from "lucide-react";
 import ECGLine from "./ECGLine";
+import { useLang } from "@/context/LanguageContext";
 
-const LINES = ["Your heart,", "in expert", "hands."];
+const LINE_KEYS = ["hero.line1", "hero.line2", "hero.line3"];
 const PORTRAIT =
     "https://images.unsplash.com/photo-1637059824899-a441006a6875?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBkb2N0b3IlMjBwb3J0cmFpdCUyMGhvc3BpdGFsfGVufDB8fHx8MTc4NTcxOTI0NHww&ixlib=rb-4.1.0&q=85";
 
 const KineticHero = () => {
+    const { t } = useLang();
+    const LINES = LINE_KEYS.map((k) => t(k));
     const ref = useRef(null);
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
     const yPortrait = useTransform(scrollYProgress, [0, 1], [0, 110]);
@@ -27,7 +30,7 @@ const KineticHero = () => {
                         className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-8"
                         data-testid="hero-overline"
                     >
-                        Physician &amp; Cardiologist — Raj Nagar, Ghaziabad
+                        {t("hero.overline")}
                     </motion.p>
 
                     <h1 className="font-display font-black tracking-tighter leading-[0.9] text-[#042F2E] text-6xl sm:text-7xl lg:text-8xl" data-testid="hero-heading">
@@ -52,8 +55,7 @@ const KineticHero = () => {
                         className="mt-8 max-w-md text-base md:text-lg font-medium leading-relaxed text-slate-600"
                         data-testid="hero-subtext"
                     >
-                        Dr. Rohit Bhagat treats diabetes, hypertension, heart disease, thyroid and more at Mediwin Hospital —
-                        with time, patience and precision.
+                        {t("hero.sub")}
                     </motion.p>
 
                     <motion.div
@@ -67,7 +69,7 @@ const KineticHero = () => {
                             data-testid="hero-book-button"
                             className="group inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] text-white font-bold px-7 py-4 rounded-full transition-colors duration-300 active:scale-95"
                         >
-                            Book an Appointment
+                            {t("hero.book")}
                             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
                         <a
@@ -76,7 +78,7 @@ const KineticHero = () => {
                             className="group inline-flex items-center gap-2 border border-teal-900/20 hover:border-teal-700 text-[#042F2E] font-bold px-7 py-4 rounded-full transition-colors duration-300 active:scale-95"
                         >
                             <Phone className="w-4 h-4 text-teal-700 transition-transform duration-300 group-hover:-rotate-12" />
-                            Call Now
+                            {t("hero.call")}
                         </a>
                     </motion.div>
 
@@ -92,7 +94,7 @@ const KineticHero = () => {
                                 <Star key={i} className="w-4 h-4 fill-teal-700 text-teal-700" />
                             ))}
                         </div>
-                        <span className="text-sm font-semibold text-slate-600">5.0 · 202 Google reviews · Open 24 hours</span>
+                        <span className="text-sm font-semibold text-slate-600">{t("hero.rating")}</span>
                     </motion.div>
                 </motion.div>
 
@@ -115,7 +117,7 @@ const KineticHero = () => {
                         </div>
                         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-md rounded-full px-5 py-2.5 flex items-center gap-2 border border-teal-900/10">
                             <span className="w-2 h-2 rounded-full bg-teal-600 animate-pulse" />
-                            <span className="text-xs font-bold text-[#042F2E] tracking-wide">Mediwin Hospital · Open now</span>
+                            <span className="text-xs font-bold text-[#042F2E] tracking-wide">{t("hero.badge")}</span>
                         </div>
                     </motion.div>
                 </motion.div>

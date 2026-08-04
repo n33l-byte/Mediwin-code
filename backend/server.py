@@ -35,6 +35,7 @@ class Appointment(AppointmentCreate):
     model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    status: str = "new"
 
 
 JWT_ALGORITHM = "HS256"
@@ -121,6 +122,23 @@ async def list_appointments(user=Depends(get_current_user)):
         if isinstance(a.get('created_at'), str):
             a['created_at'] = datetime.fromisoformat(a['created_at'])
     return appts
+
+
+class StatusUpdate(BaseModel):
+    status: str = Field(pattern="^(new|confirmed|done)$")
+
+
+@api_router.patch("/appointments/{appt_id}/status", response_model=Appointment)
+async def update_appointment_status(appt_id: str, input: StatusUpdate, user=Depends(get_current_user)):
+    res = await db.appointments.find_one_and_update(
+        {"id": appt_id}, {"$set": {"status": input.status}}, return_document=True
+    )
+    if not res:
+        raise HTTPException(status_code=404, detail="Appointment not found")
+    res.pop("_id", None)
+    if isinstance(res.get("created_at"), str):
+        res["created_at"] = datetime.fromisoformat(res["created_at"])
+    return Appointment(**res)
 
 
 app.include_router(api_router)

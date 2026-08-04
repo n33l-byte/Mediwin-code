@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { AuthProvider } from "@/context/AuthContext";
+import { LangProvider } from "@/context/LanguageContext";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import Home from "@/pages/Home";
@@ -41,6 +42,7 @@ function App() {
     return (
         <div className="App bg-[#FAFAFA] text-[#0B1515] font-body antialiased">
             <BrowserRouter>
+                <LangProvider>
                 <AuthProvider>
                     <ScrollToTop />
                     <Navbar />
@@ -56,6 +58,7 @@ function App() {
                     <WhatsAppButton />
                     <Toaster position="top-center" richColors />
                 </AuthProvider>
+                </LangProvider>
             </BrowserRouter>
         </div>
     );

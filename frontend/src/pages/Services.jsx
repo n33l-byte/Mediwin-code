@@ -5,34 +5,35 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import EditorialMarquee from "@/components/EditorialMarquee";
+import { useLang } from "@/context/LanguageContext";
 
 const SERVICES = [
-    { icon: HeartPulse, title: "Cardiology", text: "Diagnosis and treatment of heart diseases — from chest pain evaluation to long-term cardiac care.", tall: true },
-    { icon: ShieldCheck, title: "Preventive Cardiology", text: "Risk screening, cholesterol management and lifestyle guidance to stop heart disease before it starts." },
-    { icon: Monitor, title: "ECG & Cardiac Diagnostics", text: "Simple, important heart checks that reveal how your heart's electrical signals are performing." },
-    { icon: Droplets, title: "Diabetes Management", text: "Sugar control, complication screening and day-to-day guidance for living well with diabetes." },
-    { icon: Gauge, title: "Hypertension Care", text: "Blood pressure control that quietly protects your heart, brain and kidneys." },
-    { icon: Heart, title: "Heart Failure Care", text: "Ongoing management to strengthen daily life with a weakened heart.", tall: true },
-    { icon: Activity, title: "Thyroid Disorders", text: "Diagnosis and treatment of hypo- and hyperthyroidism." },
-    { icon: Thermometer, title: "Infectious Diseases", text: "Care for fevers and infections, treated at the root." },
-    { icon: Stethoscope, title: "General Medicine", text: "Complete primary care for you and your family, under one roof." },
+    { icon: HeartPulse, title: "sv1t", text: "sv1x", tall: true },
+    { icon: ShieldCheck, title: "sv2t", text: "sv2x" },
+    { icon: Monitor, title: "sv3t", text: "sv3x" },
+    { icon: Droplets, title: "sv4t", text: "sv4x" },
+    { icon: Gauge, title: "sv5t", text: "sv5x" },
+    { icon: Heart, title: "sv6t", text: "sv6x", tall: true },
+    { icon: Activity, title: "sv7t", text: "sv7x" },
+    { icon: Thermometer, title: "sv8t", text: "sv8x" },
+    { icon: Stethoscope, title: "sv9t", text: "sv9x" },
 ];
 
 const ECG_IMG =
     "https://images.pexels.com/photos/6203473/pexels-photo-6203473.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940";
 
 const Services = () => {
+    const { t } = useLang();
     return (
         <main className="pt-32 md:pt-40" data-testid="services-page">
             <section className="max-w-7xl mx-auto px-6 md:px-10 pb-20 md:pb-28">
                 <Reveal>
-                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-8">Services &amp; Treatments</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-8">{t("sp.overline")}</p>
                     <h1 className="font-display font-black tracking-tighter leading-[0.9] text-[#042F2E] text-5xl sm:text-6xl lg:text-7xl max-w-3xl" data-testid="services-heading">
-                        Every beat, every number, cared for.
+                        {t("sp.heading")}
                     </h1>
                     <p className="mt-8 max-w-xl text-base md:text-lg font-medium leading-relaxed text-slate-600">
-                        From preventive heart screening to diabetes, thyroid and everyday medicine — comprehensive care at
-                        Mediwin Hospital, Raj Nagar, Ghaziabad.
+                        {t("sp.sub")}
                     </p>
                 </Reveal>
             </section>
@@ -49,8 +50,8 @@ const Services = () => {
                             >
                                 <div>
                                     <s.icon className="w-8 h-8 text-teal-700 mb-6 transition-transform duration-300 group-hover:scale-110" />
-                                    <h2 className="font-display text-xl md:text-2xl font-bold tracking-tight text-[#042F2E]">{s.title}</h2>
-                                    <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600">{s.text}</p>
+                                    <h2 className="font-display text-xl md:text-2xl font-bold tracking-tight text-[#042F2E]">{t(s.title)}</h2>
+                                    <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600">{t(s.text)}</p>
                                 </div>
                                 {s.tall && (
                                     <div className="mt-8 overflow-hidden rounded-lg aspect-[4/3]">
@@ -68,10 +69,10 @@ const Services = () => {
                 <div className="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
                     <Reveal className="md:col-span-8">
                         <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-none">
-                            Don’t let your heart skip a beat.
+                            {t("sp.ctaHeading")}
                         </h2>
                         <p className="mt-6 text-teal-100/70 text-base md:text-lg font-medium max-w-xl leading-relaxed">
-                            Comprehensive cardiac care is available 24 hours at Mediwin Hospital. Book a consultation or walk in anytime.
+                            {t("sp.ctaText")}
                         </p>
                     </Reveal>
                     <Reveal delay={0.1} className="md:col-span-4 md:text-right">
@@ -80,7 +81,7 @@ const Services = () => {
                             data-testid="services-book-button"
                             className="group inline-flex items-center gap-2 bg-white text-[#042F2E] hover:bg-teal-100 font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95"
                         >
-                            Book an Appointment
+                            {t("sp.ctaBtn")}
                             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
                     </Reveal>
