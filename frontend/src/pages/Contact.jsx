@@ -2,11 +2,16 @@ import { Phone, MapPin, Clock, Navigation } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import AppointmentForm from "@/components/AppointmentForm";
 import { useLang } from "@/context/LanguageContext";
+import { useSEO } from "@/hooks/useSEO";
 
 const HOSPITAL_IMG = "/images/mediwin-hospital-exterior.jpg";
 
 const Contact = () => {
     const { t } = useLang();
+    useSEO({
+        title: "Contact & Appointments | Mediwin Hospital, Ghaziabad",
+        description: "Book an appointment at Mediwin Hospital, 12/73 Block 12, Raj Nagar, Ghaziabad. Open 24 hours. Call 089214 93297. OPD: Mon–Fri 10 AM–1 PM & 5–7 PM, Sun 10 AM–1 PM.",
+    });
     return (
         <main className="pt-32 md:pt-40" data-testid="contact-page">
             <section className="max-w-7xl mx-auto px-6 md:px-10 pb-24 md:pb-32">

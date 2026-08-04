@@ -4,6 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import ECGLine from "@/components/ECGLine";
 import Facilities from "@/components/Facilities";
 import { useLang } from "@/context/LanguageContext";
+import { useSEO } from "@/hooks/useSEO";
 
 const PORTRAIT = "/images/dr-rohit-bhagat-hospital.jpg";
 
@@ -23,6 +24,10 @@ const STATS = [
 
 const About = () => {
     const { t } = useLang();
+    useSEO({
+        title: "About Us — Doctors & Facilities | Mediwin Hospital, Ghaziabad",
+        description: "Meet the doctors of Mediwin Hospital, Raj Nagar, Ghaziabad — Dr. Rohit Bhagat (Medicine & Cardiology) and Dr. Gunjan Gulati (Gynaecology). See our facilities, NICU and operation theatre.",
+    });
     return (
         <main className="pt-32 md:pt-40" data-testid="about-page">
             <section className="max-w-7xl mx-auto px-6 md:px-10 pb-24 md:pb-32 relative">

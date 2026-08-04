@@ -8,6 +8,7 @@ import HealthTips from "@/components/HealthTips";
 import { Reveal } from "@/components/Reveal";
 import AppointmentForm from "@/components/AppointmentForm";
 import { useLang } from "@/context/LanguageContext";
+import { useSEO } from "@/hooks/useSEO";
 
 const CHAPTERS = [
     { n: "01", title: "m1t", text: "m1x" },
@@ -31,6 +32,10 @@ const PORTRAIT = "/images/dr-rohit-bhagat-wide.jpg";
 
 const Home = () => {
     const { t } = useLang();
+    useSEO({
+        title: "Mediwin Hospital — Multi-Speciality Hospital in Raj Nagar, Ghaziabad",
+        description: "Mediwin Hospital, Raj Nagar, Ghaziabad — Dr. Rohit Bhagat (Physician & Cardiologist) and Dr. Gunjan Gulati (Gynecologist & Infertility Specialist). Open 24 hours. Call 089214 93297.",
+    });
     const [live, setLive] = useState(null);
 
     useEffect(() => {

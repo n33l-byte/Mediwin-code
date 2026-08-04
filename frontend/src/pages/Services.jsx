@@ -7,6 +7,7 @@ import {
 import { Reveal } from "@/components/Reveal";
 import EditorialMarquee from "@/components/EditorialMarquee";
 import { useLang } from "@/context/LanguageContext";
+import { useSEO } from "@/hooks/useSEO";
 
 export const SERVICES = [
     { icon: HeartPulse, title: "sv1t", text: "sv1x", tall: true },
@@ -34,6 +35,10 @@ const ECG_IMG =
 
 const Services = () => {
     const { t } = useLang();
+    useSEO({
+        title: "Treatments & Services | Mediwin Hospital, Ghaziabad",
+        description: "Cardiology, diabetes, hypertension, thyroid, ECG, maternity, infertility & IUI, laparoscopic surgery and more at Mediwin Hospital, Raj Nagar, Ghaziabad. Open 24 hours.",
+    });
     return (
         <main className="pt-32 md:pt-40" data-testid="services-page">
             <section className="max-w-7xl mx-auto px-6 md:px-10 pb-20 md:pb-28">
