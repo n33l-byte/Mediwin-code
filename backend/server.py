@@ -1,17 +1,21 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends
-from fastapi.responses import JSONResponse
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
-import os
 import logging
-from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List, Optional
+import os
+import re
+import time
 import uuid
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Annotated
+
 import bcrypt
 import jwt
-from datetime import datetime, timezone, timedelta
+from dotenv import load_dotenv
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
+from motor.motor_asyncio import AsyncIOMotorClient
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from starlette.middleware.cors import CORSMiddleware
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -29,7 +33,7 @@ class AppointmentCreate(BaseModel):
     phone: str = Field(min_length=8, max_length=20, pattern=r"^[0-9+\-\s()]+$")
     date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     concern: str = Field(min_length=2, max_length=80, pattern=r"^[^<>{}$]+$")
-    message: Optional[str] = Field(default=None, max_length=1000)
+    message: str | None = Field(default=None, max_length=1000)
 
 
 class Appointment(AppointmentCreate):
@@ -51,7 +55,7 @@ def verify_password(plain: str, hashed: str) -> bool:
 
 
 def create_access_token(email: str) -> str:
-    payload = {"sub": email, "exp": datetime.now(timezone.utc) + timedelta(hours=12), "type": "access"}
+    payload = {"sub": email, "jti": str(uuid.uuid4()), "exp": datetime.now(timezone.utc) + timedelta(hours=12), "type": "access"}
     return jwt.encode(payload, os.environ["JWT_SECRET"], algorithm=JWT_ALGORITHM)
 
 
@@ -67,6 +71,8 @@ async def get_current_user(request: Request):
         payload = jwt.decode(token, os.environ["JWT_SECRET"], algorithms=[JWT_ALGORITHM])
         if payload.get("type") != "access":
             raise HTTPException(status_code=401, detail="Invalid token")
+        if await db.revoked_tokens.find_one({"jti": payload.get("jti")}):
+            raise HTTPException(status_code=401, detail="Token revoked")
         return {"email": payload["sub"], "role": "admin"}
     except jwt.ExpiredSignatureError:
         raise HTTPException(status_code=401, detail="Token expired")
@@ -75,8 +81,8 @@ async def get_current_user(request: Request):
 
 
 class LoginInput(BaseModel):
-    email: str
-    password: str
+    email: EmailStr
+    password: str = Field(min_length=1, max_length=128)
 
 
 MAX_FAILED_ATTEMPTS = 5
@@ -116,13 +122,24 @@ async def login(input: LoginInput, response: Response):
 
 
 @api_router.post("/auth/logout")
-async def logout(response: Response):
+async def logout(request: Request, response: Response):
+    token = request.cookies.get("access_token")
+    if token:
+        try:
+            payload = jwt.decode(token, os.environ["JWT_SECRET"], algorithms=[JWT_ALGORITHM])
+            if payload.get("jti"):
+                await db.revoked_tokens.insert_one({
+                    "jti": payload["jti"],
+                    "expires_at": datetime.fromtimestamp(payload["exp"], tz=timezone.utc),
+                })
+        except jwt.InvalidTokenError:
+            pass
     response.delete_cookie("access_token", path="/")
     return {"message": "Logged out"}
 
 
 @api_router.get("/auth/me")
-async def me(user=Depends(get_current_user)):
+async def me(user: Annotated[dict, Depends(get_current_user)]):
     return user
 
 
@@ -131,7 +148,21 @@ async def root():
     return {"message": "Dr Rohit Bhagat — Mediwin Hospital API"}
 
 
-@api_router.post("/appointments", response_model=Appointment)
+_rate_bucket = defaultdict(list)
+
+
+async def appointment_rate_limit(request: Request):
+    fwd = request.headers.get("x-forwarded-for", "")
+    ip = fwd.split(",")[0].strip() if fwd else (request.client.host if request.client else "unknown")
+    now = time.time()
+    window = [t for t in _rate_bucket[ip] if now - t < 60]
+    if len(window) >= 5:
+        raise HTTPException(status_code=429, detail="Too many booking requests. Please try again in a minute.")
+    window.append(now)
+    _rate_bucket[ip] = window
+
+
+@api_router.post("/appointments", response_model=Appointment, dependencies=[Depends(appointment_rate_limit)])
 async def create_appointment(input: AppointmentCreate):
     appt = Appointment(**input.model_dump())
     doc = appt.model_dump()
@@ -140,8 +171,8 @@ async def create_appointment(input: AppointmentCreate):
     return appt
 
 
-@api_router.get("/appointments", response_model=List[Appointment])
-async def list_appointments(user=Depends(get_current_user)):
+@api_router.get("/appointments", response_model=list[Appointment])
+async def list_appointments(user: Annotated[dict, Depends(get_current_user)]):
     appts = await db.appointments.find({}, {"_id": 0}).to_list(1000)
     for a in appts:
         if isinstance(a.get('created_at'), str):
@@ -154,7 +185,7 @@ class StatusUpdate(BaseModel):
 
 
 @api_router.patch("/appointments/{appt_id}/status", response_model=Appointment)
-async def update_appointment_status(appt_id: str, input: StatusUpdate, user=Depends(get_current_user)):
+async def update_appointment_status(appt_id: str, input: StatusUpdate, user: Annotated[dict, Depends(get_current_user)]):
     res = await db.appointments.find_one_and_update(
         {"id": appt_id}, {"$set": {"status": input.status}}, return_document=True
     )
@@ -194,21 +225,34 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+def validate_password_strength(pw: str):
+    if (
+        len(pw) < 12
+        or not re.search(r"[A-Z]", pw)
+        or not re.search(r"[a-z]", pw)
+        or not re.search(r"\d", pw)
+    ):
+        raise RuntimeError("ADMIN_PASSWORD too weak: needs 12+ chars with uppercase, lowercase and a digit")
+
+
 @app.on_event("startup")
 async def seed_admin():
+    validate_password_strength(os.environ["ADMIN_PASSWORD"])
+    await db.login_attempts.create_index("identifier")
+    await db.revoked_tokens.create_index("expires_at", expireAfterSeconds=0)
     admin_email = os.environ["ADMIN_EMAIL"].lower()
-    admin_password = os.environ["ADMIN_PASSWORD"]
     existing = await db.users.find_one({"email": admin_email})
     if existing is None:
         await db.users.insert_one({
             "email": admin_email,
-            "password_hash": hash_password(admin_password),
+            "password_hash": hash_password(os.environ["ADMIN_PASSWORD"]),
             "name": "Clinic Staff",
             "role": "admin",
             "created_at": datetime.now(timezone.utc).isoformat(),
         })
-    elif not verify_password(admin_password, existing["password_hash"]):
-        await db.users.update_one({"email": admin_email}, {"$set": {"password_hash": hash_password(admin_password)}})
+        logger.info("Admin account created from environment credentials")
+    else:
+        logger.info("Admin account already exists — seed skipped, password untouched")
 
 
 @app.on_event("shutdown")
