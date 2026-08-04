@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import {
     ArrowRight, HeartPulse, ShieldCheck, Droplets, Gauge, Heart,
     Activity, Monitor, Thermometer, Stethoscope,
+    Baby, HeartHandshake, Scissors, ScanLine, ShieldPlus, Venus,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import EditorialMarquee from "@/components/EditorialMarquee";
@@ -17,6 +18,15 @@ const SERVICES = [
     { icon: Activity, title: "sv7t", text: "sv7x" },
     { icon: Thermometer, title: "sv8t", text: "sv8x" },
     { icon: Stethoscope, title: "sv9t", text: "sv9x" },
+];
+
+const GYNAE_SERVICES = [
+    { icon: Baby, title: "gs1t", text: "gs1x" },
+    { icon: HeartHandshake, title: "gs2t", text: "gs2x" },
+    { icon: Scissors, title: "gs3t", text: "gs3x" },
+    { icon: ScanLine, title: "gs4t", text: "gs4x" },
+    { icon: ShieldPlus, title: "gs5t", text: "gs5x" },
+    { icon: Venus, title: "gs6t", text: "gs6x" },
 ];
 
 const ECG_IMG =
@@ -41,6 +51,9 @@ const Services = () => {
             <EditorialMarquee />
 
             <section className="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
+                <Reveal>
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-10" data-testid="dept-med">{t("dept.med")}</p>
+                </Reveal>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                     {SERVICES.map((s, i) => (
                         <Reveal key={s.title} delay={(i % 4) * 0.06} className={s.tall ? "md:row-span-2" : ""}>
@@ -59,6 +72,24 @@ const Services = () => {
                                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                                     </div>
                                 )}
+                            </div>
+                        </Reveal>
+                    ))}
+                </div>
+
+                <Reveal className="mt-20">
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-10" data-testid="dept-gyn">{t("dept.gyn")}</p>
+                </Reveal>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="gynae-services-grid">
+                    {GYNAE_SERVICES.map((s, i) => (
+                        <Reveal key={s.title} delay={(i % 3) * 0.06}>
+                            <div
+                                className="group bg-white border border-teal-900/10 rounded-xl p-8 h-full hover:border-teal-700/40 hover:-translate-y-1 transition-all duration-300"
+                                data-testid={`service-card-${s.title}`}
+                            >
+                                <s.icon className="w-8 h-8 text-teal-700 mb-6 transition-transform duration-300 group-hover:scale-110" />
+                                <h2 className="font-display text-xl md:text-2xl font-bold tracking-tight text-[#042F2E]">{t(s.title)}</h2>
+                                <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600">{t(s.text)}</p>
                             </div>
                         </Reveal>
                     ))}

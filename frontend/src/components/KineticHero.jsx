@@ -6,7 +6,7 @@ import ECGLine from "./ECGLine";
 import { useLang } from "@/context/LanguageContext";
 
 const LINE_KEYS = ["hero.line1", "hero.line2", "hero.line3"];
-const PORTRAIT = "/images/dr-rohit-bhagat.jpg";
+const PORTRAIT = "/images/mediwin-hospital-hero.jpg";
 
 const KineticHero = () => {
     const { t } = useLang();
@@ -108,7 +108,7 @@ const KineticHero = () => {
                         <div className="relative overflow-hidden rounded-t-[999px] rounded-b-2xl aspect-[4/5] bg-teal-50">
                             <img
                                 src={PORTRAIT}
-                                alt="Dr. Rohit Bhagat — Physician and Cardiologist, Ghaziabad"
+                                alt="Mediwin Hospital — Multi-speciality hospital in Raj Nagar, Ghaziabad"
                                 className="w-full h-full object-cover"
                                 data-testid="hero-portrait"
                             />
@@ -125,10 +125,13 @@ const KineticHero = () => {
                             className="absolute -left-4 md:-left-10 bottom-16 bg-white/90 backdrop-blur-md rounded-2xl px-4 py-3 flex items-center gap-3 border border-teal-900/10 shadow-lg shadow-teal-900/5"
                             data-testid="hero-gunjan-card"
                         >
-                            <img src="/images/dr-gunjan-gulati-card.jpg" alt="Dr. Gunjan Gulati" className="w-11 h-11 rounded-full object-cover" />
+                            <span className="flex -space-x-3">
+                                <img src="/images/dr-rohit-bhagat-card.jpg" alt="Dr. Rohit Bhagat" className="w-11 h-11 rounded-full object-cover border-2 border-white" />
+                                <img src="/images/dr-gunjan-gulati-card.jpg" alt="Dr. Gunjan Gulati" className="w-11 h-11 rounded-full object-cover border-2 border-white" />
+                            </span>
                             <span className="leading-tight">
-                                <span className="block text-xs font-bold text-[#042F2E]">{t("hero.gunjan")}</span>
-                                <span className="block text-[11px] font-semibold text-teal-700">{t("hero.gunjanRole")}</span>
+                                <span className="block text-xs font-bold text-[#042F2E]">{t("hero.doctors")}</span>
+                                <span className="block text-[11px] font-semibold text-teal-700">{t("hero.doctorsRole")}</span>
                             </span>
                         </motion.div>
                     </motion.div>

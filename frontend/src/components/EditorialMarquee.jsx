@@ -1,7 +1,7 @@
 import Marquee from "react-fast-marquee";
 import { useLang } from "@/context/LanguageContext";
 
-const ITEMS = ["mq1", "mq2", "mq3", "mq4", "mq5", "mq6", "mq7", "mq8", "mq9"];
+const ITEMS = ["mq1", "mq2", "mq3", "mq4", "mq5", "mq6", "mq7", "mq8", "mq9", "mq10", "mq11", "mq12"];
 
 const EditorialMarquee = () => {
     const { t } = useLang();

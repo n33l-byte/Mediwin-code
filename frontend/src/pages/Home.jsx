@@ -50,14 +50,21 @@ const Home = () => {
             {/* About teaser */}
             <section className="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
                 <Reveal className="md:col-span-5">
-                    <div className="relative">
-                        <div className="absolute -bottom-4 -right-4 w-full h-full border border-teal-700/30 rounded-2xl" aria-hidden="true" />
-                        <div className="relative overflow-hidden rounded-2xl aspect-[4/5]">
-                            <img src={PORTRAIT} alt="Dr. Rohit Bhagat at Mediwin Hospital" className="w-full h-full object-cover" loading="lazy" />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#042F2E]/50 via-transparent to-transparent" />
-                            <div className="absolute bottom-5 left-5 text-white">
-                                <p className="font-display font-bold text-lg leading-tight">Dr. Rohit Bhagat</p>
-                                <p className="text-xs uppercase tracking-[0.18em] text-teal-200">{t("home.doctorCaption")}</p>
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="relative mt-8">
+                            <div className="absolute -bottom-3 -right-3 w-full h-full border border-teal-700/30 rounded-2xl" aria-hidden="true" />
+                            <div className="relative overflow-hidden rounded-2xl aspect-[4/5]">
+                                <img src="/images/dr-rohit-bhagat-card.jpg" alt="Dr. Rohit Bhagat — Physician and Cardiologist" className="w-full h-full object-cover" loading="lazy" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#042F2E]/50 via-transparent to-transparent" />
+                                <p className="absolute bottom-3 left-3 text-white text-xs font-bold leading-tight">Dr. Rohit Bhagat</p>
+                            </div>
+                        </div>
+                        <div className="relative">
+                            <div className="absolute -bottom-3 -right-3 w-full h-full border border-teal-700/30 rounded-2xl" aria-hidden="true" />
+                            <div className="relative overflow-hidden rounded-2xl aspect-[4/5]">
+                                <img src="/images/dr-gunjan-gulati-card.jpg" alt="Dr. Gunjan Gulati — Gynecologist and Obstetrician" className="w-full h-full object-cover" loading="lazy" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#042F2E]/50 via-transparent to-transparent" />
+                                <p className="absolute bottom-3 left-3 text-white text-xs font-bold leading-tight">Dr. Gunjan Gulati</p>
                             </div>
                         </div>
                     </div>

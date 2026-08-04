@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, GraduationCap, Hospital, Award, Star, BadgeCheck } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import ECGLine from "@/components/ECGLine";
+import Facilities from "@/components/Facilities";
 import { useLang } from "@/context/LanguageContext";
 
 const PORTRAIT = "/images/dr-rohit-bhagat-hospital.jpg";
@@ -117,6 +118,8 @@ const About = () => {
                     </div>
                 </div>
             </section>
+
+            <Facilities />
 
             <section className="py-24 md:py-32">
                 <div className="max-w-7xl mx-auto px-6 md:px-10">
