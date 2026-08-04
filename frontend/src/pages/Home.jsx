@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import { ArrowRight, ArrowUpRight, Star, Quote, HeartPulse, ShieldCheck, Droplets, Gauge } from "lucide-react";
 import KineticHero from "@/components/KineticHero";
 import EditorialMarquee from "@/components/EditorialMarquee";
@@ -29,6 +31,17 @@ const PORTRAIT = "/images/dr-rohit-bhagat-wide.jpg";
 
 const Home = () => {
     const { t } = useLang();
+    const [live, setLive] = useState(null);
+
+    useEffect(() => {
+        axios
+            .get(`${process.env.REACT_APP_BACKEND_URL}/api/reviews`)
+            .then((r) => {
+                if (r.data?.configured && r.data.reviews?.length) setLive(r.data);
+            })
+            .catch(() => {});
+    }, []);
+
     return (
         <main data-testid="home-page">
             <KineticHero />
@@ -145,35 +158,58 @@ const Home = () => {
                             </h2>
                         </div>
                         <div className="flex items-center gap-4" data-testid="reviews-rating-badge">
-                            <span className="font-display text-6xl font-black text-teal-300">5.0</span>
+                            <span className="font-display text-6xl font-black text-teal-300">{live ? live.rating : "5.0"}</span>
                             <div>
                                 <div className="flex gap-0.5 mb-1">
                                     {[...Array(5)].map((_, i) => (
                                         <Star key={i} className="w-4 h-4 fill-teal-300 text-teal-300" />
                                     ))}
                                 </div>
-                                <p className="text-sm text-teal-100/70 font-medium">{t("rev.count")}</p>
+                                <p className="text-sm text-teal-100/70 font-medium">{live ? `${live.userRatingCount} Google reviews` : t("rev.count")}</p>
                             </div>
                         </div>
                     </Reveal>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {REVIEWS.map((r, i) => (
-                            <Reveal key={r.name} delay={i * 0.1}>
-                                <figure className="bg-white/5 border border-white/10 rounded-xl p-10 h-full" data-testid={`review-card-${i}`}>
-                                    <Quote className="w-7 h-7 text-teal-300 mb-6" />
-                                    <blockquote className="font-display text-xl md:text-2xl font-bold leading-snug tracking-tight">
-                                        “{t(r.text)}”
-                                    </blockquote>
-                                    <figcaption className="mt-6 text-sm font-semibold text-teal-100/70">
-                                        {r.name} · {t("rev.google")}
-                                    </figcaption>
-                                </figure>
-                            </Reveal>
-                        ))}
+                        {live
+                            ? live.reviews.map((r, i) => (
+                                <Reveal key={r.uri || i} delay={(i % 2) * 0.1}>
+                                    <figure className="bg-white/5 border border-white/10 rounded-xl p-10 h-full" data-testid={`review-card-live-${i}`}>
+                                        <div className="flex gap-0.5 mb-5">
+                                            {[...Array(5)].map((_, s) => (
+                                                <Star key={s} className={`w-4 h-4 ${s < Math.round(r.rating || 0) ? "fill-teal-300 text-teal-300" : "text-white/20"}`} />
+                                            ))}
+                                        </div>
+                                        <blockquote className="font-display text-lg md:text-xl font-bold leading-snug tracking-tight">
+                                            “{r.text}”
+                                        </blockquote>
+                                        <figcaption className="mt-6 text-sm font-semibold text-teal-100/70">
+                                            {r.author}{r.relativeTime ? ` · ${r.relativeTime}` : ""}
+                                        </figcaption>
+                                        {r.uri && (
+                                            <a href={r.uri} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-bold text-teal-300 hover:text-white transition-colors">
+                                                View on Google Maps
+                                            </a>
+                                        )}
+                                    </figure>
+                                </Reveal>
+                            ))
+                            : REVIEWS.map((r, i) => (
+                                <Reveal key={r.name} delay={i * 0.1}>
+                                    <figure className="bg-white/5 border border-white/10 rounded-xl p-10 h-full" data-testid={`review-card-${i}`}>
+                                        <Quote className="w-7 h-7 text-teal-300 mb-6" />
+                                        <blockquote className="font-display text-xl md:text-2xl font-bold leading-snug tracking-tight">
+                                            “{t(r.text)}”
+                                        </blockquote>
+                                        <figcaption className="mt-6 text-sm font-semibold text-teal-100/70">
+                                            {r.name} · {t("rev.google")}
+                                        </figcaption>
+                                    </figure>
+                                </Reveal>
+                            ))}
                     </div>
                     <Reveal delay={0.2} className="mt-12 text-center">
                         <a
-                            href="https://www.google.com/maps/search/?api=1&query=Dr+Rohit+Bhagat+cardiologist+Mediwin+Hospital+Raj+Nagar+Ghaziabad"
+                            href={live?.googleMapsUri || "https://www.google.com/maps/search/?api=1&query=Dr+Rohit+Bhagat+cardiologist+Mediwin+Hospital+Raj+Nagar+Ghaziabad"}
                             target="_blank"
                             rel="noopener noreferrer"
                             data-testid="reviews-read-all-link"

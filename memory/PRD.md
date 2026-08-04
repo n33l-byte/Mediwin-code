@@ -40,6 +40,7 @@ Build a 4-page website for Dr. Rohit Bhagat (physician & cardiologist, Mediwin H
 - Staff notifications (2026-08-04): every new appointment request emails the clinic at mediwinhospital@gmail.com (STAFF_NOTIFY_EMAIL in .env); verified 202 Accepted; patient confirmation email on Confirm already live
 - Award highlight on About page (2026-08-04): full P3C-2024 faculty honour photo with Recognition caption (EN + HI) after the credentials list
 - Google reviews link (2026-08-04): "Read all 202 reviews on Google" button with Google logo in the reviews section, opens the Maps listing (EN + HI)
+- Live reviews pipeline (2026-08-04, DORMANT): GET /api/reviews proxies Google Places API (New) when GOOGLE_PLACES_API_KEY + GOOGLE_PLACE_ID are set in backend/.env; homepage reviews section auto-switches to live reviews (stars, author, relative time, Maps links) and falls back to static quotes otherwise. Needs user's Google API key to activate
 
 ## Backlog
 - P1: Real doctor/hospital photos from the business (user must upload)

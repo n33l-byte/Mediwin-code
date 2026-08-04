@@ -222,6 +222,48 @@ async def list_appointments(user: Annotated[dict, Depends(get_current_user)]):
     return appts
 
 
+@api_router.get("/reviews")
+async def google_reviews():
+    api_key = os.environ.get("GOOGLE_PLACES_API_KEY")
+    place_id = os.environ.get("GOOGLE_PLACE_ID", "").removeprefix("places/")
+    if not api_key or not place_id:
+        return {"configured": False}
+    try:
+        async with httpx.AsyncClient(timeout=10) as client:
+            resp = await client.get(
+                f"https://places.googleapis.com/v1/places/{place_id}",
+                params={"languageCode": "en"},
+                headers={
+                    "X-Goog-Api-Key": api_key,
+                    "X-Goog-FieldMask": "id,rating,userRatingCount,reviews,googleMapsUri",
+                },
+            )
+        if resp.status_code >= 400:
+            logger.error(f"Places API error: {resp.status_code}")
+            return {"configured": False}
+        data = resp.json()
+        reviews = [
+            {
+                "author": (r.get("authorAttribution") or {}).get("displayName", "Google user"),
+                "rating": r.get("rating"),
+                "text": (r.get("text") or {}).get("text", ""),
+                "relativeTime": r.get("relativePublishTimeDescription"),
+                "uri": r.get("googleMapsUri"),
+            }
+            for r in data.get("reviews", [])
+        ]
+        return {
+            "configured": True,
+            "rating": data.get("rating"),
+            "userRatingCount": data.get("userRatingCount"),
+            "googleMapsUri": data.get("googleMapsUri"),
+            "reviews": reviews,
+        }
+    except httpx.HTTPError as e:
+        logger.error(f"Places API request failed: {e}")
+        return {"configured": False}
+
+
 class StatusUpdate(BaseModel):
     status: str = Field(pattern="^(new|confirmed|done)$")
 
