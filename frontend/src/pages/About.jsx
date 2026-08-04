@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import ECGLine from "@/components/ECGLine";
 import { useLang } from "@/context/LanguageContext";
 
-const PORTRAIT = "/images/dr-rohit-bhagat.jpg";
+const PORTRAIT = "/images/dr-rohit-bhagat-hospital.jpg";
 
 const CREDENTIALS = [
     { icon: GraduationCap, title: "cr1t", text: "cr1x" },

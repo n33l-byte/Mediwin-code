@@ -25,7 +25,7 @@ const REVIEWS = [
     { name: "Amit Mehra", text: "rev2" },
 ];
 
-const PORTRAIT = "/images/dr-rohit-bhagat-hospital.jpg";
+const PORTRAIT = "/images/dr-rohit-bhagat-wide.jpg";
 
 const Home = () => {
     const { t } = useLang();
