@@ -1,4 +1,5 @@
 from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends
+from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -24,11 +25,11 @@ api_router = APIRouter(prefix="/api")
 
 
 class AppointmentCreate(BaseModel):
-    name: str = Field(min_length=2, max_length=120)
-    phone: str = Field(min_length=8, max_length=20)
-    date: str
-    concern: str
-    message: Optional[str] = None
+    name: str = Field(min_length=2, max_length=120, pattern=r"^[^<>{}$]+$")
+    phone: str = Field(min_length=8, max_length=20, pattern=r"^[0-9+\-\s()]+$")
+    date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    concern: str = Field(min_length=2, max_length=80, pattern=r"^[^<>{}$]+$")
+    message: Optional[str] = Field(default=None, max_length=1000)
 
 
 class Appointment(AppointmentCreate):
@@ -78,13 +79,37 @@ class LoginInput(BaseModel):
     password: str
 
 
+MAX_FAILED_ATTEMPTS = 5
+LOCKOUT_MINUTES = 15
+
+
+async def check_lockout(identifier: str):
+    rec = await db.login_attempts.find_one({"identifier": identifier})
+    if rec and rec.get("count", 0) >= MAX_FAILED_ATTEMPTS:
+        locked_until = rec.get("locked_until")
+        if locked_until and datetime.fromisoformat(locked_until) > datetime.now(timezone.utc):
+            raise HTTPException(status_code=429, detail="Too many failed attempts. Try again in 15 minutes.")
+
+
+async def record_failed_attempt(identifier: str):
+    rec = await db.login_attempts.find_one({"identifier": identifier})
+    count = (rec.get("count", 0) if rec else 0) + 1
+    update = {"count": count}
+    if count >= MAX_FAILED_ATTEMPTS:
+        update["locked_until"] = (datetime.now(timezone.utc) + timedelta(minutes=LOCKOUT_MINUTES)).isoformat()
+    await db.login_attempts.update_one({"identifier": identifier}, {"$set": update}, upsert=True)
+
+
 @api_router.post("/auth/login")
 async def login(input: LoginInput, response: Response):
     email = input.email.strip().lower()
+    await check_lockout(email)
     admin_email = os.environ["ADMIN_EMAIL"].lower()
     user = await db.users.find_one({"email": admin_email})
     if email != admin_email or not user or not verify_password(input.password, user["password_hash"]):
+        await record_failed_attempt(email)
         raise HTTPException(status_code=401, detail="Invalid email or password")
+    await db.login_attempts.delete_one({"identifier": email})
     token = create_access_token(admin_email)
     response.set_cookie(key="access_token", value=token, httponly=True, secure=True, samesite="none", max_age=43200, path="/")
     return {"email": admin_email, "name": user.get("name", "Clinic Staff"), "role": "admin"}
@@ -142,6 +167,17 @@ async def update_appointment_status(appt_id: str, input: StatusUpdate, user=Depe
 
 
 app.include_router(api_router)
+
+
+@app.middleware("http")
+async def csrf_origin_check(request: Request, call_next):
+    if request.method in ("POST", "PUT", "PATCH", "DELETE"):
+        origin = request.headers.get("origin")
+        allowed = os.environ.get("FRONTEND_URL", "http://localhost:3000").rstrip("/")
+        if origin and origin.rstrip("/") != allowed:
+            return JSONResponse(status_code=403, content={"detail": "Forbidden origin"})
+    return await call_next(request)
+
 
 app.add_middleware(
     CORSMiddleware,

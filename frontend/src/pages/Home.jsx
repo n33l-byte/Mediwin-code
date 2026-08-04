@@ -25,8 +25,7 @@ const REVIEWS = [
     { name: "Amit Mehra", text: "rev2" },
 ];
 
-const PORTRAIT =
-    "https://images.unsplash.com/photo-1637059824899-a441006a6875?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBkb2N0b3IlMjBwb3J0cmFpdCUyMGhvc3BpdGFsfGVufDB8fHx8MTc4NTcxOTI0NHww&ixlib=rb-4.1.0&q=85";
+const PORTRAIT = "/images/dr-rohit-bhagat-hospital.jpg";
 
 const Home = () => {
     const { t } = useLang();

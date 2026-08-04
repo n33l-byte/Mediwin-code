@@ -3,8 +3,7 @@ import { Reveal } from "@/components/Reveal";
 import AppointmentForm from "@/components/AppointmentForm";
 import { useLang } from "@/context/LanguageContext";
 
-const HOSPITAL_IMG =
-    "https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940";
+const HOSPITAL_IMG = "/images/mediwin-hospital-logo.jpg";
 
 const Contact = () => {
     const { t } = useLang();
@@ -21,10 +20,8 @@ const Contact = () => {
                 <div className="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
                     <div className="space-y-10">
                         <Reveal>
-                            <div className="relative overflow-hidden rounded-2xl aspect-[16/9]">
-                                <img src={HOSPITAL_IMG} alt="Mediwin Hospital, Raj Nagar, Ghaziabad" className="w-full h-full object-cover" data-testid="contact-hospital-image" />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#042F2E]/60 via-transparent to-transparent" />
-                                <p className="absolute bottom-4 left-5 text-white font-display font-bold text-lg">Mediwin Hospital</p>
+                            <div className="relative overflow-hidden rounded-2xl aspect-[16/9] bg-white border border-teal-900/10 flex items-center justify-center">
+                                <img src={HOSPITAL_IMG} alt="Mediwin Hospital, Raj Nagar, Ghaziabad" className="w-full h-full object-contain p-8" data-testid="contact-hospital-image" />
                             </div>
                         </Reveal>
 
