@@ -15,7 +15,7 @@ const Footer = () => {
                             <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
                                 <HeartPulse className="w-5 h-5 text-teal-300" />
                             </span>
-                            <span className="font-display text-2xl font-bold tracking-tight">Dr. Rohit Bhagat</span>
+                            <span className="font-display text-2xl font-bold tracking-tight">Mediwin Hospital</span>
                         </div>
                         <p className="text-teal-100/70 text-sm leading-relaxed max-w-sm">
                             {t("ft.tagline")}
@@ -49,7 +49,7 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-4 text-xs text-teal-100/50">
-                    <span>© {new Date().getFullYear()} Dr. Rohit Bhagat · Mediwin Hospital, Ghaziabad</span>
+                    <span>© {new Date().getFullYear()} Mediwin Hospital · Raj Nagar, Ghaziabad</span>
                     <span>{t("ft.rated")}</span>
                 </div>
             </div>

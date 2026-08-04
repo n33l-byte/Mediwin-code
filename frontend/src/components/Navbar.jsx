@@ -24,8 +24,8 @@ const Navbar = () => {
                         <HeartPulse className="w-5 h-5" />
                     </span>
                     <span className="leading-tight">
-                        <span className="block font-display font-bold text-[#042F2E] tracking-tight">Dr. Rohit Bhagat</span>
-                        <span className="block text-[11px] uppercase tracking-[0.18em] text-teal-700 font-semibold">Physician · Cardiologist</span>
+                        <span className="block font-display font-bold text-[#042F2E] tracking-tight">Mediwin Hospital</span>
+                        <span className="block text-[11px] uppercase tracking-[0.18em] text-teal-700 font-semibold">Multi-Speciality · Raj Nagar</span>
                     </span>
                 </Link>
 

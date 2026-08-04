@@ -21,8 +21,31 @@
         work correctly both with client-side routing and a non-root public URL.
         Learn how to configure a non-root public URL by running `npm run build`.
         -->
-        <title>Dr. Rohit Bhagat — Physician & Cardiologist in Ghaziabad | Mediwin Hospital</title>
-        <meta name="description" content="Dr. Rohit Bhagat, physician and cardiologist at Mediwin Hospital, Raj Nagar, Ghaziabad. Diabetes, hypertension, heart disease, thyroid and general medicine. Open 24 hours. Call 089214 93297." />
+        <title>Mediwin Hospital — Multi-Speciality Hospital in Raj Nagar, Ghaziabad | Dr. Rohit Bhagat & Dr. Gunjan Gulati</title>
+        <meta name="description" content="Mediwin Hospital, Raj Nagar, Ghaziabad — multi-speciality hospital with Dr. Rohit Bhagat (Physician & Cardiologist, 13+ yrs) and Dr. Gunjan Gulati (Gynecologist & Infertility Specialist, 14 yrs). Open 24 hours. Call 089214 93297." />
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Hospital",
+            "name": "Mediwin Hospital",
+            "description": "Multi-speciality hospital and diagnostic centre in Raj Nagar, Ghaziabad offering internal medicine, cardiology, gynaecology, maternity and infertility care, laparoscopic surgery, ultrasound and endo-urology services.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "12/73, Block 12, Raj Nagar",
+                "addressLocality": "Ghaziabad",
+                "addressRegion": "Uttar Pradesh",
+                "postalCode": "201002",
+                "addressCountry": "IN"
+            },
+            "telephone": "+918921493297",
+            "openingHours": "Mo-Su 00:00-24:00",
+            "medicalSpecialty": ["Internal Medicine", "Cardiology", "Gynecology", "Obstetrics"],
+            "member": [
+                {"@type": "Physician", "name": "Dr. Rohit Bhagat", "medicalSpecialty": ["Internal Medicine", "Cardiology"]},
+                {"@type": "Physician", "name": "Dr. Gunjan Gulati", "medicalSpecialty": ["Gynecology", "Obstetrics"]}
+            ]
+        }
+        </script>
         <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
         <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
     </head>
