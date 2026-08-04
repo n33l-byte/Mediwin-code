@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://cardiac-ghaziabad.preview.emergentagent.com/sitemap.xml

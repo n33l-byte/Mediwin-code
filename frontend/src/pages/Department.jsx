@@ -2,13 +2,39 @@ import { Link, Navigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { useLang } from "@/context/LanguageContext";
+import { useSEO } from "@/hooks/useSEO";
 import { SERVICES, GYNAE_SERVICES } from "./Services";
+
+const HOSPITAL = {
+    "@type": "Hospital",
+    "name": "Mediwin Hospital",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "12/73, Block 12, Raj Nagar",
+        "addressLocality": "Ghaziabad",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "201002",
+        "addressCountry": "IN",
+    },
+    "telephone": "+918921493297",
+};
 
 const CONFIGS = {
     medicine: {
         overline: "dp.med.overline",
         heading: "dp.med.heading",
         intro: "dp.med.intro",
+        seo: {
+            title: "Medicine & Cardiology in Ghaziabad — Dr. Rohit Bhagat | Mediwin Hospital",
+            description: "Department of Medicine & Cardiology at Mediwin Hospital, Raj Nagar, Ghaziabad. Dr. Rohit Bhagat (MBBS, MD, 13+ yrs) — cardiology, diabetes, hypertension, thyroid, ECG, heart failure care. Open 24 hours. Call 089214 93297.",
+            schema: {
+                "@context": "https://schema.org",
+                "@type": "Physician",
+                "name": "Dr. Rohit Bhagat",
+                "medicalSpecialty": ["Internal Medicine", "Cardiology"],
+                "worksFor": HOSPITAL,
+            },
+        },
         photo: "/images/dr-rohit-bhagat.jpg",
         photoAlt: "Dr. Rohit Bhagat — Physician and Cardiologist, Mediwin Hospital",
         name: "Dr. Rohit Bhagat",
@@ -26,6 +52,17 @@ const CONFIGS = {
         overline: "dp.gyn.overline",
         heading: "dp.gyn.heading",
         intro: "dp.gyn.intro",
+        seo: {
+            title: "Gynaecology & Women's Health in Ghaziabad — Dr. Gunjan Gulati | Mediwin Hospital",
+            description: "Department of Gynaecology at Mediwin Hospital, Raj Nagar, Ghaziabad. Dr. Gunjan Gulati (MS Obs & Gyn, 14 yrs) — maternity, infertility & IUI, laparoscopic surgery, ultrasound, NICU. Consultation ₹500. Call 089214 93297.",
+            schema: {
+                "@context": "https://schema.org",
+                "@type": "Physician",
+                "name": "Dr. Gunjan Gulati",
+                "medicalSpecialty": ["Gynecology", "Obstetrics"],
+                "worksFor": HOSPITAL,
+            },
+        },
         photo: "/images/dr-gunjan-gulati.jpg",
         photoAlt: "Dr. Gunjan Gulati — Gynecologist and Obstetrician, Mediwin Hospital",
         name: "Dr. Gunjan Gulati",
@@ -44,6 +81,7 @@ const CONFIGS = {
 const Department = ({ dept }) => {
     const { t } = useLang();
     const cfg = CONFIGS[dept];
+    useSEO(cfg ? cfg.seo : {});
     if (!cfg) return <Navigate to="/services" replace />;
 
     return (
