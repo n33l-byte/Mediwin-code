@@ -10,6 +10,7 @@ from typing import Annotated
 from urllib.parse import urlparse
 
 import bcrypt
+import httpx
 import jwt
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
@@ -35,6 +36,7 @@ class AppointmentCreate(BaseModel):
     date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     concern: str = Field(min_length=2, max_length=80, pattern=r"^[^<>{}$]+$")
     message: str | None = Field(default=None, max_length=1000)
+    email: EmailStr | None = None
 
 
 class Appointment(AppointmentCreate):
@@ -185,6 +187,51 @@ class StatusUpdate(BaseModel):
     status: str = Field(pattern="^(new|confirmed|done)$")
 
 
+EMAIL_BASE_URL = "https://integrations.emergentagent.com"
+
+
+async def send_confirmation_email(appt: dict):
+    payload = {
+        "to": [appt["email"]],
+        "subject": "Appointment Confirmed — Dr. Rohit Bhagat, Mediwin Hospital",
+        "html": f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7f7;padding:32px 0;">
+<tr><td align="center">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;font-family:Arial,sans-serif;">
+<tr><td style="background:#042F2E;padding:24px 32px;">
+  <span style="color:#ffffff;font-size:20px;font-weight:bold;">Mediwin Hospital</span>
+</td></tr>
+<tr><td style="padding:32px;">
+  <p style="font-size:16px;color:#0B1515;margin:0 0 16px;">Dear {appt['name']},</p>
+  <p style="font-size:15px;color:#475569;margin:0 0 24px;">Your appointment with <strong>Dr. Rohit Bhagat</strong> (Physician &amp; Cardiologist) is <strong style="color:#0F766E;">confirmed</strong>.</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F0FDF4;border-radius:8px;">
+  <tr><td style="padding:20px 24px;font-size:14px;color:#0B1515;line-height:1.8;">
+    <strong>Date:</strong> {appt['date']}<br/>
+    <strong>Concern:</strong> {appt['concern']}<br/>
+    <strong>Location:</strong> Mediwin Hospital, 12/73, Block 12, Raj Nagar, Ghaziabad, UP 201002<br/>
+    <strong>Phone:</strong> +91 89214 93297
+  </td></tr></table>
+  <p style="font-size:14px;color:#475569;margin:24px 0 0;">Please arrive 10 minutes early. To reschedule, call us anytime — we are open 24 hours.</p>
+</td></tr>
+<tr><td style="padding:16px 32px;border-top:1px solid #E2E8F0;font-size:12px;color:#94a3b8;">
+  Mediwin Hospital · Raj Nagar, Ghaziabad · Open 24 hours
+</td></tr>
+</table>
+</td></tr></table>""",
+        "from_name": os.environ["EMAIL_FROM_NAME"],
+    }
+    try:
+        async with httpx.AsyncClient(timeout=30) as client:
+            resp = await client.post(
+                f"{EMAIL_BASE_URL}/api/v1/email/send",
+                headers={"X-Email-Key": os.environ["EMERGENT_EMAIL_KEY"]},
+                json=payload,
+            )
+        resp.raise_for_status()
+        logger.info(f"Confirmation email sent to {appt['email']}")
+    except httpx.HTTPError as e:
+        logger.error(f"Confirmation email failed for {appt['email']}: {e}")
+
+
 @api_router.patch("/appointments/{appt_id}/status", response_model=Appointment)
 async def update_appointment_status(appt_id: str, input: StatusUpdate, user: Annotated[dict, Depends(get_current_user)]):
     res = await db.appointments.find_one_and_update(
@@ -195,6 +242,8 @@ async def update_appointment_status(appt_id: str, input: StatusUpdate, user: Ann
     res.pop("_id", None)
     if isinstance(res.get("created_at"), str):
         res["created_at"] = datetime.fromisoformat(res["created_at"])
+    if input.status == "confirmed" and res.get("email"):
+        await send_confirmation_email(res)
     return Appointment(**res)
 
 

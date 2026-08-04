@@ -26,7 +26,7 @@ const inputCls =
 
 const AppointmentForm = ({ compact = false }) => {
     const { t } = useLang();
-    const [form, setForm] = useState({ name: "", phone: "", date: "", concern: "", message: "" });
+    const [form, setForm] = useState({ name: "", phone: "", date: "", concern: "", message: "", email: "" });
     const [loading, setLoading] = useState(false);
 
     const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
@@ -39,9 +39,11 @@ const AppointmentForm = ({ compact = false }) => {
         }
         setLoading(true);
         try {
-            await axios.post(`${API}/appointments`, form);
+            const payload = { ...form };
+            if (!payload.email) delete payload.email;
+            await axios.post(`${API}/appointments`, payload);
             toast.success(t("form.success"));
-            setForm({ name: "", phone: "", date: "", concern: "", message: "" });
+            setForm({ name: "", phone: "", date: "", concern: "", message: "", email: "" });
         } catch (err) {
             toast.error(t("form.error"));
         } finally {
@@ -61,6 +63,13 @@ const AppointmentForm = ({ compact = false }) => {
                     <Label htmlFor="appt-phone" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">{t("form.phone")}</Label>
                     <Input id="appt-phone" data-testid="appointment-phone-input" required type="tel" placeholder={t("form.phonePh")}
                         value={form.phone} onChange={set("phone")} className={inputCls} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="appt-email" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">
+                        {t("form.email")} <span className="text-slate-400 normal-case tracking-normal">{t("form.optional")}</span>
+                    </Label>
+                    <Input id="appt-email" data-testid="appointment-email-input" type="email" placeholder={t("form.emailPh")}
+                        value={form.email} onChange={set("email")} className={inputCls} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="appt-date" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">{t("form.date")}</Label>

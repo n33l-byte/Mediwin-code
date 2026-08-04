@@ -33,6 +33,9 @@ Build a 4-page website for Dr. Rohit Bhagat (physician & cardiologist, Mediwin H
 - Security hardening (2026-08-04): credential rotation (env-only, bcrypt), rate limit 5/min per IP on bookings, JWT jti revocation on logout, EmailStr validation, fail-loud env checks, create-only seed_admin with password-strength enforcement, ruff clean
 - CSRF fix (2026-08-04): origin check now allows FRONTEND_URL + Host/X-Forwarded-Host matches (platform proxy rewrites Origin to internal cluster domain); verified booking + login + PATCH via public URL
 - FastAPI 0.110.1 → 0.141.1, Starlette 0.37.x → 1.3.1 (patches CVE-2024-47874 multipart DoS); full flow re-verified post-upgrade
+- Test data cleaned (2026-08-04): all test appointments deleted, dashboard starts at 0
+- Email confirmations (2026-08-04): optional email field on booking form; when staff marks an appointment Confirmed, patient gets a branded confirmation email via Emergent-managed Resend (EMERGENT_EMAIL_KEY in .env, EMAIL_FROM_NAME="Mediwin Hospital"); verified 202 Accepted
+- Hospital exterior photo: still unavailable publicly (mediwinhospital.in is a parked domain, Justdial blocks scraping, Practo has logo only) — real Mediwin logo shown on contact page until user uploads a photo
 
 ## Backlog
 - P1: Real doctor/hospital photos from the business (user must upload)

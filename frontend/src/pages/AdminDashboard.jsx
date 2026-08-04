@@ -102,6 +102,7 @@ const AdminDashboard = () => {
                                     <a href={`tel:${a.phone}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-[#042F2E]">
                                         <Phone className="w-3.5 h-3.5" /> {a.phone}
                                     </a>
+                                    {a.email && <p className="text-sm font-medium text-slate-500 mt-0.5">{a.email}</p>}
                                 </div>
                                 <div className="md:col-span-2">
                                     <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Concern</p>
