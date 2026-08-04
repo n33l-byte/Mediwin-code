@@ -15,8 +15,10 @@ const CREDENTIALS = [
     { icon: BadgeCheck, title: "cr4t", text: "cr4x" },
 ];
 
+const EXP_START_YEAR = 2013;
+
 const STATS = [
-    { value: "13+", label: "st1" },
+    { value: `${new Date().getFullYear() - EXP_START_YEAR}+`, label: "st1" },
     { value: "5.0", label: "st2" },
     { value: "202", label: "st3" },
     { value: "24×7", label: "st4" },

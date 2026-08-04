@@ -13,6 +13,7 @@ import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import Department from "@/pages/Department";
 import NotFound from "@/pages/NotFound";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
@@ -48,7 +49,8 @@ function App() {
                 <AuthProvider>
                     <ScrollToTop />
                     <Navbar />
-                    <Routes>
+                    <ErrorBoundary>
+                        <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/about" element={<About />} />
                         <Route path="/services" element={<Services />} />
@@ -58,7 +60,8 @@ function App() {
                         <Route path="*" element={<NotFound />} />
                         <Route path="/admin" element={<AdminLogin />} />
                         <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
-                    </Routes>
+                        </Routes>
+                    </ErrorBoundary>
                     <Footer />
                     <WhatsAppButton />
                     <Toaster position="top-center" richColors />
