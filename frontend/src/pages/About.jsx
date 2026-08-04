@@ -75,6 +75,21 @@ const About = () => {
                             </Reveal>
                         ))}
                     </div>
+                    <Reveal delay={0.1}>
+                        <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-10 items-center border-t border-teal-900/10 pt-16" data-testid="about-award-highlight">
+                            <div className="md:col-span-7 relative">
+                                <div className="absolute -bottom-4 -right-4 w-full h-full border border-teal-700/30 rounded-2xl" aria-hidden="true" />
+                                <div className="relative overflow-hidden rounded-2xl aspect-[3/2]">
+                                    <img src="/images/dr-rohit-bhagat-award.jpg" alt="Dr. Rohit Bhagat honoured as faculty at P3C-2024" className="w-full h-full object-cover" loading="lazy" data-testid="about-award-image" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#042F2E]/40 via-transparent to-transparent" />
+                                </div>
+                            </div>
+                            <div className="md:col-span-5">
+                                <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-4">{t("ab.awardOverline")}</p>
+                                <p className="font-display text-xl md:text-2xl font-bold tracking-tight leading-snug text-[#042F2E]">{t("ab.awardCaption")}</p>
+                            </div>
+                        </div>
+                    </Reveal>
                 </div>
             </section>
 
