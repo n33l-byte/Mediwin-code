@@ -8,7 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import EditorialMarquee from "@/components/EditorialMarquee";
 import { useLang } from "@/context/LanguageContext";
 
-const SERVICES = [
+export const SERVICES = [
     { icon: HeartPulse, title: "sv1t", text: "sv1x", tall: true },
     { icon: ShieldCheck, title: "sv2t", text: "sv2x" },
     { icon: Monitor, title: "sv3t", text: "sv3x" },
@@ -20,7 +20,7 @@ const SERVICES = [
     { icon: Stethoscope, title: "sv9t", text: "sv9x" },
 ];
 
-const GYNAE_SERVICES = [
+export const GYNAE_SERVICES = [
     { icon: Baby, title: "gs1t", text: "gs1x" },
     { icon: HeartHandshake, title: "gs2t", text: "gs2x" },
     { icon: Scissors, title: "gs3t", text: "gs3x" },
@@ -52,7 +52,11 @@ const Services = () => {
 
             <section className="max-w-7xl mx-auto px-6 md:px-10 py-24 md:py-32">
                 <Reveal>
-                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-10" data-testid="dept-med">{t("dept.med")}</p>
+                    <Link to="/departments/medicine-cardiology" data-testid="dept-med"
+                        className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-10 hover:text-[#042F2E] transition-colors">
+                        {t("dept.med")}
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
                 </Reveal>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                     {SERVICES.map((s, i) => (
@@ -78,7 +82,11 @@ const Services = () => {
                 </div>
 
                 <Reveal className="mt-20">
-                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-10" data-testid="dept-gyn">{t("dept.gyn")}</p>
+                    <Link to="/departments/gynaecology" data-testid="dept-gyn"
+                        className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-10 hover:text-[#042F2E] transition-colors">
+                        {t("dept.gyn")}
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
                 </Reveal>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="gynae-services-grid">
                     {GYNAE_SERVICES.map((s, i) => (

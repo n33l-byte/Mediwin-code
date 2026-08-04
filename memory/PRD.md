@@ -54,3 +54,4 @@ Build a 4-page website for Dr. Rohit Bhagat (physician & cardiologist, Mediwin H
 3. Replace stock portrait with real photos when provided
 - Hero headline reworked (2026-08-04): "Your heart, in expert hands." → "Every life, in expert hands." (EN + HI) to cover both departments
 - Facilities gallery expanded to 9 photos (2026-08-04): added nursing team, celebrations, patient stories
+- Department pages (2026-08-04): /departments/medicine-cardiology (Dr. Rohit, award photo, 9 services, photo gallery) and /departments/gynaecology (Dr. Gunjan, portrait, 6 services, OT/NICU/nursery gallery). Shared config-driven Department.jsx; nav "Departments" dropdown (desktop) + mobile links; Treatments page dept headers cross-link. Fixed i18n.js corruption (duplicated garbage tail truncated)

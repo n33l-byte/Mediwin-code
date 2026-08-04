@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { HeartPulse, Phone, Menu, X, Languages } from "lucide-react";
+import { HeartPulse, Phone, Menu, X, Languages, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "@/context/LanguageContext";
 
@@ -13,6 +13,7 @@ const links = [
 
 const Navbar = () => {
     const [open, setOpen] = useState(false);
+    const [deptOpen, setDeptOpen] = useState(false);
     const { lang, setLang, t } = useLang();
     const toggleLang = () => setLang(lang === "en" ? "hi" : "en");
 
@@ -44,6 +45,36 @@ const Navbar = () => {
                             {t(l.label)}
                         </NavLink>
                     ))}
+                    <div className="relative" onMouseEnter={() => setDeptOpen(true)} onMouseLeave={() => setDeptOpen(false)}>
+                        <button
+                            data-testid="nav-departments-toggle"
+                            className="inline-flex items-center gap-1 text-sm font-semibold tracking-wide text-slate-500 hover:text-[#042F2E] transition-colors duration-300"
+                        >
+                            {t("nav.departments")}
+                            <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${deptOpen ? "rotate-180" : ""}`} />
+                        </button>
+                        <AnimatePresence>
+                            {deptOpen && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 8 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="absolute top-full left-0 mt-2 w-64 bg-white border border-teal-900/10 rounded-xl shadow-lg shadow-teal-900/5 p-2"
+                                    data-testid="nav-departments-menu"
+                                >
+                                    <NavLink to="/departments/medicine-cardiology" data-testid="nav-link-medicine"
+                                        className="block px-4 py-3 rounded-lg text-sm font-semibold text-[#042F2E] hover:bg-teal-50 transition-colors">
+                                        {t("nav.deptMed")}
+                                    </NavLink>
+                                    <NavLink to="/departments/gynaecology" data-testid="nav-link-gynaecology"
+                                        className="block px-4 py-3 rounded-lg text-sm font-semibold text-[#042F2E] hover:bg-teal-50 transition-colors">
+                                        {t("nav.deptGyn")}
+                                    </NavLink>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
                     <button
                         onClick={toggleLang}
                         data-testid="lang-toggle-button"
@@ -95,6 +126,14 @@ const Navbar = () => {
                                     {t(l.label)}
                                 </NavLink>
                             ))}
+                            <NavLink to="/departments/medicine-cardiology" onClick={() => setOpen(false)}
+                                data-testid="nav-mobile-link-medicine" className="font-display text-2xl font-bold text-[#042F2E]">
+                                {t("nav.deptMed")}
+                            </NavLink>
+                            <NavLink to="/departments/gynaecology" onClick={() => setOpen(false)}
+                                data-testid="nav-mobile-link-gynaecology" className="font-display text-2xl font-bold text-[#042F2E]">
+                                {t("nav.deptGyn")}
+                            </NavLink>
                             <div className="flex items-center gap-3">
                                 <a
                                     href="tel:+918921493297"
