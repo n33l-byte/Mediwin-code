@@ -8,6 +8,9 @@ const PHOTOS = [
     { src: "/images/facility-critical-care.jpg", label: "fac4" },
     { src: "/images/facility-consultation.jpg", label: "fac5" },
     { src: "/images/facility-events.jpg", label: "fac6" },
+    { src: "/images/facility-nursing-team.jpg", label: "fac7" },
+    { src: "/images/facility-celebrations.jpg", label: "fac8" },
+    { src: "/images/facility-patient-stories.jpg", label: "fac9" },
 ];
 
 const Facilities = () => {

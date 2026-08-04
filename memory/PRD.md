@@ -52,3 +52,5 @@ Build a 4-page website for Dr. Rohit Bhagat (physician & cardiologist, Mediwin H
 1. Add WhatsApp floating button (+91 89214 93297)
 2. Build simple admin page for appointment list
 3. Replace stock portrait with real photos when provided
+- Hero headline reworked (2026-08-04): "Your heart, in expert hands." → "Every life, in expert hands." (EN + HI) to cover both departments
+- Facilities gallery expanded to 9 photos (2026-08-04): added nursing team, celebrations, patient stories
