@@ -165,12 +165,51 @@ async def appointment_rate_limit(request: Request):
     _rate_bucket[ip] = window
 
 
+async def send_staff_notification(appt: Appointment):
+    payload = {
+        "to": [os.environ["STAFF_NOTIFY_EMAIL"]],
+        "subject": f"New Appointment Request — {appt.name} ({appt.concern})",
+        "html": f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7f7;padding:32px 0;">
+<tr><td align="center">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;font-family:Arial,sans-serif;">
+<tr><td style="background:#042F2E;padding:24px 32px;">
+  <span style="color:#ffffff;font-size:20px;font-weight:bold;">New Appointment Request</span>
+</td></tr>
+<tr><td style="padding:32px;font-size:14px;color:#0B1515;line-height:2;">
+  <strong>Name:</strong> {appt.name}<br/>
+  <strong>Phone:</strong> {appt.phone}<br/>
+  <strong>Email:</strong> {appt.email or "—"}<br/>
+  <strong>Preferred date:</strong> {appt.date}<br/>
+  <strong>Concern:</strong> {appt.concern}<br/>
+  <strong>Note:</strong> {appt.message or "—"}
+</td></tr>
+<tr><td style="padding:16px 32px;border-top:1px solid #E2E8F0;font-size:12px;color:#94a3b8;">
+  Log in to the staff dashboard to confirm this appointment.
+</td></tr>
+</table>
+</td></tr></table>""",
+        "from_name": os.environ["EMAIL_FROM_NAME"],
+    }
+    try:
+        async with httpx.AsyncClient(timeout=30) as client:
+            resp = await client.post(
+                f"{EMAIL_BASE_URL}/api/v1/email/send",
+                headers={"X-Email-Key": os.environ["EMERGENT_EMAIL_KEY"]},
+                json=payload,
+            )
+        resp.raise_for_status()
+        logger.info(f"Staff notification sent for appointment {appt.id}")
+    except httpx.HTTPError as e:
+        logger.error(f"Staff notification failed for appointment {appt.id}: {e}")
+
+
 @api_router.post("/appointments", response_model=Appointment, dependencies=[Depends(appointment_rate_limit)])
 async def create_appointment(input: AppointmentCreate):
     appt = Appointment(**input.model_dump())
     doc = appt.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     await db.appointments.insert_one(doc)
+    await send_staff_notification(appt)
     return appt
 
 

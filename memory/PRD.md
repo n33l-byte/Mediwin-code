@@ -36,6 +36,8 @@ Build a 4-page website for Dr. Rohit Bhagat (physician & cardiologist, Mediwin H
 - Test data cleaned (2026-08-04): all test appointments deleted, dashboard starts at 0
 - Email confirmations (2026-08-04): optional email field on booking form; when staff marks an appointment Confirmed, patient gets a branded confirmation email via Emergent-managed Resend (EMERGENT_EMAIL_KEY in .env, EMAIL_FROM_NAME="Mediwin Hospital"); verified 202 Accepted
 - Hospital exterior photo: still unavailable publicly (mediwinhospital.in is a parked domain, Justdial blocks scraping, Practo has logo only) — real Mediwin logo shown on contact page until user uploads a photo
+- User-uploaded photos placed (2026-08-04): Instagram award photo (P3C-2024 faculty honour) cropped 4:5 → homepage hero; real Mediwin Hospital exterior photo → contact page
+- Staff notifications (2026-08-04): every new appointment request emails the clinic at mediwinhospital@gmail.com (STAFF_NOTIFY_EMAIL in .env); verified 202 Accepted; patient confirmation email on Confirm already live
 
 ## Backlog
 - P1: Real doctor/hospital photos from the business (user must upload)
