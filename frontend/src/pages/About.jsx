@@ -94,8 +94,8 @@ const About = () => {
                         <Reveal delay={0.1}>
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 bg-[#FAFAFA] border border-teal-900/10 rounded-2xl p-8 md:p-10 items-center" data-testid="doctor-card-gunjan">
                                 <div className="md:col-span-3">
-                                    <div className="rounded-xl aspect-square bg-[#042F2E] flex items-center justify-center" data-testid="gunjan-avatar">
-                                        <span className="font-display text-6xl font-black text-teal-300">GG</span>
+                                    <div className="overflow-hidden rounded-xl aspect-square">
+                                        <img src="/images/dr-gunjan-gulati-card.jpg" alt="Dr. Gunjan Gulati — Gynecologist and Obstetrician, Mediwin Hospital" className="w-full h-full object-cover" loading="lazy" data-testid="gunjan-photo" />
                                     </div>
                                 </div>
                                 <div className="md:col-span-6">

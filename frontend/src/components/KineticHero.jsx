@@ -118,6 +118,19 @@ const KineticHero = () => {
                             <span className="w-2 h-2 rounded-full bg-teal-600 animate-pulse" />
                             <span className="text-xs font-bold text-[#042F2E] tracking-wide">{t("hero.badge")}</span>
                         </div>
+                        <motion.div
+                            initial={{ opacity: 0, x: -30 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.8, delay: 1.3, ease: [0.22, 1, 0.36, 1] }}
+                            className="absolute -left-4 md:-left-10 bottom-16 bg-white/90 backdrop-blur-md rounded-2xl px-4 py-3 flex items-center gap-3 border border-teal-900/10 shadow-lg shadow-teal-900/5"
+                            data-testid="hero-gunjan-card"
+                        >
+                            <img src="/images/dr-gunjan-gulati-card.jpg" alt="Dr. Gunjan Gulati" className="w-11 h-11 rounded-full object-cover" />
+                            <span className="leading-tight">
+                                <span className="block text-xs font-bold text-[#042F2E]">{t("hero.gunjan")}</span>
+                                <span className="block text-[11px] font-semibold text-teal-700">{t("hero.gunjanRole")}</span>
+                            </span>
+                        </motion.div>
                     </motion.div>
                 </motion.div>
             </div>
