@@ -7,6 +7,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Annotated
+from urllib.parse import urlparse
 
 import bcrypt
 import jwt
@@ -117,7 +118,7 @@ async def login(input: LoginInput, response: Response):
         raise HTTPException(status_code=401, detail="Invalid email or password")
     await db.login_attempts.delete_one({"identifier": email})
     token = create_access_token(admin_email)
-    response.set_cookie(key="access_token", value=token, httponly=True, secure=True, samesite="none", max_age=43200, path="/")
+    response.set_cookie(key="access_token", value=token, httponly=True, secure=True, samesite="lax", max_age=43200, path="/")
     return {"email": admin_email, "name": user.get("name", "Clinic Staff"), "role": "admin"}
 
 
@@ -204,9 +205,15 @@ app.include_router(api_router)
 async def csrf_origin_check(request: Request, call_next):
     if request.method in ("POST", "PUT", "PATCH", "DELETE"):
         origin = request.headers.get("origin")
-        allowed = os.environ.get("FRONTEND_URL", "http://localhost:3000").rstrip("/")
-        if origin and origin.rstrip("/") != allowed:
-            return JSONResponse(status_code=403, content={"detail": "Forbidden origin"})
+        if origin:
+            o = origin.rstrip("/")
+            origin_host = urlparse(o).netloc
+            logger.warning(f"CSRF-DEBUG2 origin={o!r} origin_host={origin_host!r} host={request.headers.get('host')!r}")
+            allowed = os.environ.get("FRONTEND_URL", "http://localhost:3000").rstrip("/")
+            host = request.headers.get("host", "")
+            fwd_host = request.headers.get("x-forwarded-host", "")
+            if o != allowed and origin_host != host and origin_host != fwd_host:
+                return JSONResponse(status_code=403, content={"detail": "Forbidden origin"})
     return await call_next(request)
 
 

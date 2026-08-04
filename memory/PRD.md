@@ -29,6 +29,10 @@ Build a 4-page website for Dr. Rohit Bhagat (physician & cardiologist, Mediwin H
 - Health Tips section on Home — 6 cards repurposed from GMB posts (heart attack signs, cardiac arrest vs heart attack, ECG, cholesterol, daily care) (2026-08-03)
 - Authentic details added from doctor directories: 9+ years experience, DMC registration DMCR/6776, OPD timings on Contact page (2026-08-03)
 - Real photos: searched eka.care/secondmedic/mediwinhospital.in — no real photo of Dr. Bhagat publicly available (only generic placeholders); stock portraits retained until user uploads real ones
+- Real photos FOUND on Practo (2026-08-04): hi-res 1600x1200 scrubs photo now used for hero + about (800x1000 portrait crop) and home teaser (1600x1000 landscape); Mediwin logo on contact page
+- Security hardening (2026-08-04): credential rotation (env-only, bcrypt), rate limit 5/min per IP on bookings, JWT jti revocation on logout, EmailStr validation, fail-loud env checks, create-only seed_admin with password-strength enforcement, ruff clean
+- CSRF fix (2026-08-04): origin check now allows FRONTEND_URL + Host/X-Forwarded-Host matches (platform proxy rewrites Origin to internal cluster domain); verified booking + login + PATCH via public URL
+- FastAPI 0.110.1 → 0.141.1, Starlette 0.37.x → 1.3.1 (patches CVE-2024-47874 multipart DoS); full flow re-verified post-upgrade
 
 ## Backlog
 - P1: Real doctor/hospital photos from the business (user must upload)
