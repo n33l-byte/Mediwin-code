@@ -1,6 +1,7 @@
 import logging
 import os
 import re
+import secrets
 import time
 import uuid
 from collections import defaultdict
@@ -90,6 +91,8 @@ class LoginInput(BaseModel):
 
 MAX_FAILED_ATTEMPTS = 5
 LOCKOUT_MINUTES = 15
+OTP_EXPIRY_MINUTES = 10
+OTP_MAX_ATTEMPTS = 5
 
 
 async def check_lockout(identifier: str):
@@ -109,6 +112,37 @@ async def record_failed_attempt(identifier: str):
     await db.login_attempts.update_one({"identifier": identifier}, {"$set": update}, upsert=True)
 
 
+async def send_login_otp_email(code: str):
+    payload = {
+        "to": [os.environ["STAFF_NOTIFY_EMAIL"]],
+        "subject": "Staff Login Code — Mediwin Hospital Dashboard",
+        "html": f"""<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7f7;padding:32px 0;">
+<tr><td align="center">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;font-family:Arial,sans-serif;">
+<tr><td style="background:#042F2E;padding:24px 32px;">
+  <span style="color:#ffffff;font-size:20px;font-weight:bold;">Staff Login Verification</span>
+</td></tr>
+<tr><td style="padding:32px;font-size:14px;color:#0B1515;line-height:1.8;">
+  <p style="margin:0 0 16px;">Someone just entered the correct staff password for the Mediwin Hospital dashboard. Enter this code to finish signing in:</p>
+  <p style="margin:0 0 16px;font-size:32px;font-weight:bold;letter-spacing:8px;color:#0F766E;">{code}</p>
+  <p style="margin:0;color:#475569;">The code expires in {OTP_EXPIRY_MINUTES} minutes. If this wasn't you, change the staff password immediately.</p>
+</td></tr>
+<tr><td style="padding:16px 32px;border-top:1px solid #E2E8F0;font-size:12px;color:#94a3b8;">
+  Mediwin Hospital · Raj Nagar, Ghaziabad
+</td></tr>
+</table>
+</td></tr></table>""",
+        "from_name": os.environ["EMAIL_FROM_NAME"],
+    }
+    async with httpx.AsyncClient(timeout=30) as client:
+        resp = await client.post(
+            f"{EMAIL_BASE_URL}/api/v1/email/send",
+            headers={"X-Email-Key": os.environ["EMERGENT_EMAIL_KEY"]},
+            json=payload,
+        )
+    resp.raise_for_status()
+
+
 @api_router.post("/auth/login")
 async def login(input: LoginInput, response: Response):
     email = input.email.strip().lower()
@@ -118,10 +152,49 @@ async def login(input: LoginInput, response: Response):
     if email != admin_email or not user or not verify_password(input.password, user["password_hash"]):
         await record_failed_attempt(email)
         raise HTTPException(status_code=401, detail="Invalid email or password")
+    code = f"{secrets.randbelow(1000000):06d}"
+    await db.login_otps.delete_many({"identifier": email})
+    await db.login_otps.insert_one({
+        "identifier": email,
+        "code_hash": hash_password(code),
+        "expires_at": (datetime.now(timezone.utc) + timedelta(minutes=OTP_EXPIRY_MINUTES)).isoformat(),
+        "attempts": 0,
+    })
+    try:
+        await send_login_otp_email(code)
+    except httpx.HTTPError as e:
+        logger.error(f"Login OTP email failed: {e}")
+        raise HTTPException(status_code=503, detail="Could not send the login code. Please try again in a moment.")
+    return {"otp_required": True, "email": admin_email}
+
+
+class OtpInput(BaseModel):
+    email: EmailStr
+    code: str = Field(min_length=6, max_length=6, pattern=r"^\d{6}$")
+
+
+@api_router.post("/auth/verify-otp")
+async def verify_otp(input: OtpInput, response: Response):
+    email = input.email.strip().lower()
+    await check_lockout(email)
+    rec = await db.login_otps.find_one({"identifier": email})
+    if not rec:
+        raise HTTPException(status_code=401, detail="No login code requested. Please sign in again.")
+    if datetime.fromisoformat(rec["expires_at"]) <= datetime.now(timezone.utc):
+        await db.login_otps.delete_one({"identifier": email})
+        raise HTTPException(status_code=401, detail="Login code expired. Please sign in again.")
+    if rec.get("attempts", 0) >= OTP_MAX_ATTEMPTS:
+        await db.login_otps.delete_one({"identifier": email})
+        raise HTTPException(status_code=429, detail="Too many incorrect codes. Please sign in again.")
+    if not verify_password(input.code, rec["code_hash"]):
+        await db.login_otps.update_one({"identifier": email}, {"$inc": {"attempts": 1}})
+        raise HTTPException(status_code=401, detail="Incorrect code.")
+    await db.login_otps.delete_one({"identifier": email})
     await db.login_attempts.delete_one({"identifier": email})
-    token = create_access_token(admin_email)
+    user = await db.users.find_one({"email": os.environ["ADMIN_EMAIL"].lower()})
+    token = create_access_token(email)
     response.set_cookie(key="access_token", value=token, httponly=True, secure=True, samesite="lax", max_age=43200, path="/")
-    return {"email": admin_email, "name": user.get("name", "Clinic Staff"), "role": "admin"}
+    return {"email": email, "name": (user or {}).get("name", "Clinic Staff"), "role": "admin"}
 
 
 @api_router.post("/auth/logout")
@@ -346,6 +419,17 @@ async def csrf_origin_check(request: Request, call_next):
     return await call_next(request)
 
 
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    resp = await call_next(request)
+    resp.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    resp.headers["X-Frame-Options"] = "DENY"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    resp.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+    return resp
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -375,6 +459,7 @@ def validate_password_strength(pw: str):
 async def seed_admin():
     validate_password_strength(os.environ["ADMIN_PASSWORD"])
     await db.login_attempts.create_index("identifier")
+    await db.login_otps.create_index("identifier")
     await db.revoked_tokens.create_index("expires_at", expireAfterSeconds=0)
     admin_email = os.environ["ADMIN_EMAIL"].lower()
     existing = await db.users.find_one({"email": admin_email})

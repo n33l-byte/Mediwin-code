@@ -1,0 +1,42 @@
+{
+  "summary": "Verified all four security-hardening changes (JWT httpOnly cookie, security headers, admin 2FA via email OTP, .env exclusion). Rewrote /app/backend/tests/test_backend_a11y_regression.py for the OTP flow: password step returns otp_required + no cookie -> inject known OTP hash into login_otps (pymongo+bcrypt) -> verify-otp sets cookie -> authed endpoints. All 14 pytest cases pass (appointments CRUD, wrong password 401, otp_required no-cookie, wrong-code 401, bad-format 422, single-use 401 on reuse, /me, list, PATCH new->confirmed->done, cancelled 422, security headers on GET and POST, logout+revoke). Playwright UI: /admin wrong password shows role=alert 'Invalid email or password'; correct password advances to admin-otp-form (password form removed from DOM); admin-otp-input strips letters ('abc123def' -> '123'), caps at 6 chars, admin-otp-submit is disabled until length===6; wrong 6-digit code shows admin-otp-error 'Incorrect code.'; admin-otp-back returns to admin-login-form and clears OTP state; injecting 424242 via /app/scripts/inject_otp.py -> submitting 424242 -> /admin/dashboard loads with dashboard-appointments-list; dashboard-logout-button returns to /admin. Security headers confirmed on both GET /api/ and POST /api/appointments: strict-transport-security, x-frame-options DENY, x-content-type-options nosniff, referrer-policy strict-origin-when-cross-origin, content-security-policy default-src 'none'; frame-ancestors 'none'; base-uri 'none'. CSP no-regression: navigated /, /about, /services, /contact, /departments/medicine-cardiology, /departments/gynaecology with console listener - ZERO 'Content Security Policy' or 'Refused to load' errors on any route; Google Maps iframe loads on /contact; WhatsApp float button visible; hero renders (Cabinet Grotesk H1 'Every life, in expert hands.'). Booking regression: POST /api/appointments succeeded (id da7e084b-... created, then walked new->confirmed->done via admin API, left in 'done').",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/auth/login", "issue": "Intermittent 503 'Could not send the login code. Please try again in a moment.' observed once during cleanup - the Emergent email service (send_login_otp_email) failed transiently. Backend correctly raises 503 but the OTP record has already been inserted with the random code BEFORE the email attempt (server.py lines 156-167). Result: if the email fails, a stale OTP record with an un-emailed code is left in Mongo until the next login attempt overwrites it. Not exploitable (record is bcrypt-hashed and short-lived), but consider deleting the record on email failure so state stays consistent."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_backend_a11y_regression.py",
+    "/app/test_reports/pytest/pytest_results.xml",
+    "/app/scripts/inject_otp.py"
+  ],
+  "action_items": [
+    "(Optional, minor) In server.py login(): on send_login_otp_email() failure, delete the just-inserted login_otps record before raising 503, so we never leave an un-emailed OTP hash in Mongo."
+  ],
+  "critical_code_review_comments": [
+    "server.py OTP flow is solid: bcrypt-hashed code, single-use (delete on success), expiry check, per-record attempt counter capped at 5, plus the pre-existing password-level brute-force lockout (login_attempts). Recommend adding a TTL index on login_otps.expires_at (currently only revoked_tokens has an expiry TTL index) so stale/never-verified OTPs get garbage-collected automatically instead of relying on the next login to overwrite.",
+    "server.py verify_otp() does NOT record a failed login attempt on wrong OTP (only OTP-level 'attempts' counter). Consider also incrementing record_failed_attempt on repeated wrong OTP so an attacker who has the password but not the code still hits the 15-min account lockout after 5 tries. Currently after 5 wrong OTPs the record is deleted and the attacker can re-request from the password step without penalty.",
+    "server.py CORS_ORIGINS='*' in /app/backend/.env but code only uses FRONTEND_URL — the CORS_ORIGINS variable is unused/misleading, delete it from .env to reduce confusion.",
+    "server.py: send_login_otp_email raises httpx.HTTPError only; a non-HTTP exception (network unreachable before the request) would bubble as 500 and could leak a stack trace. Consider a broad except with a logged.error + generic 503.",
+    "AdminLogin.jsx: on the OTP step, refreshing the page or navigating away clears form.email/form.password in-memory but the server-side OTP record persists for 10 min. If the user reloads, they land back at password step and must re-enter the password (which triggers a new OTP). This is by design but worth documenting in the README.",
+    "public/index.html CSP meta allows 'unsafe-eval' (per review-request note 'for dev-mode preview'). Confirm this is stripped for the production build - if the same index.html is served in production the CSP is weaker than the API-side CSP. Consider inlining a build-time swap or conditional meta."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_backend_a11y_regression.py (rewritten for OTP flow: 14 tests, was 8)",
+    "/app/scripts/inject_otp.py (new helper for injecting a known bcrypt-hashed OTP into login_otps for tests)"
+  ],
+  "success_rate": {"backend": "100% (14/14 pytest)", "frontend": "100% of review-request UI scenarios executed and passing"},
+  "test_credentials": "Admin staff@mediwinhospital.in / password loaded from backend/.env ADMIN_PASSWORD (quotes stripped, never written to reports). For OTP success path in tests, inject a known code via /app/scripts/inject_otp.py <code> (defaults to 424242).",
+  "seed_data_creation": "Created 1 TEST_OTPRegression appointment via curl during header/booking check and walked it through new->confirmed->done via admin API. All TEST_ appointments left in 'done' state.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "OTP-based admin login is live. Backend test suite at /app/backend/tests/test_backend_a11y_regression.py handles the two-step flow (login -> inject_otp -> verify-otp). Helper /app/scripts/inject_otp.py <code=424242> writes a bcrypt hash into login_otps AND clears login_attempts - IMPORTANT: /api/auth/login OVERWRITES the login_otps record with a fresh random code, so for tests always call inject_otp AFTER the login step, not before. Login can intermittently return 503 if Emergent email service is down (see backend_issues.minor). UI testids added: admin-otp-form, admin-otp-input (numeric-only, max 6, strips non-digits), admin-otp-submit (disabled until 6 digits), admin-otp-back (returns to password step, clears OTP state), admin-otp-error. Playwright viewport 1440x900 works fine. Security headers verified on both GET and POST. All previously identified issues (footer Hindi 'padaren' spelling, section ordering) unchanged from iteration_2 - not re-verified.",
+  "rca of the issue": "N/A - all review-request scenarios pass. One minor observation (see backend_issues.minor): on email service failure, login() leaves an orphan OTP record because delete_many + insert_one run BEFORE the send_login_otp_email try/except. Not a security bug but sloppy state management."
+}

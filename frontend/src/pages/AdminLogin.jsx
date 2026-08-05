@@ -17,6 +17,8 @@ const formatError = (detail) => {
 
 const AdminLogin = () => {
     const [form, setForm] = useState({ email: "", password: "" });
+    const [otp, setOtp] = useState("");
+    const [otpStep, setOtpStep] = useState(false);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
     const { setUser } = useAuth();
@@ -28,6 +30,25 @@ const AdminLogin = () => {
         setLoading(true);
         try {
             const { data } = await axios.post(`${API}/auth/login`, form, { withCredentials: true });
+            if (data.otp_required) {
+                setOtpStep(true);
+            } else {
+                setUser(data);
+                navigate("/admin/dashboard");
+            }
+        } catch (err) {
+            setError(formatError(err.response?.data?.detail));
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const submitOtp = async (e) => {
+        e.preventDefault();
+        setError("");
+        setLoading(true);
+        try {
+            const { data } = await axios.post(`${API}/auth/verify-otp`, { email: form.email, code: otp }, { withCredentials: true });
             setUser(data);
             navigate("/admin/dashboard");
         } catch (err) {
@@ -50,6 +71,34 @@ const AdminLogin = () => {
                     </div>
                 </div>
 
+                {otpStep ? (
+                    <form onSubmit={submitOtp} className="bg-white border border-teal-900/10 rounded-2xl p-8 space-y-5" data-testid="admin-otp-form">
+                        <div className="space-y-2">
+                            <Label htmlFor="admin-otp" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">Verification Code</Label>
+                            <Input id="admin-otp" data-testid="admin-otp-input" type="text" required
+                                inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="\d{6}"
+                                placeholder="6-digit code" value={otp}
+                                onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                                className="h-12 rounded-lg border-teal-900/15 focus-visible:ring-teal-700 font-medium text-center text-xl tracking-[0.5em]" />
+                            <p className="text-sm font-medium text-slate-600">
+                                We emailed a 6-digit code to the clinic inbox (mediwinhospital@gmail.com). It expires in 10 minutes.
+                            </p>
+                        </div>
+                        {error && (
+                            <p role="alert" className="text-sm font-semibold text-red-600" data-testid="admin-otp-error">{error}</p>
+                        )}
+                        <button type="submit" disabled={loading || otp.length !== 6} data-testid="admin-otp-submit"
+                            className="group w-full inline-flex items-center justify-center gap-2 bg-teal-700 hover:bg-[#042F2E] disabled:opacity-60 text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95">
+                            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+                            Verify &amp; Sign In
+                            {!loading && <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />}
+                        </button>
+                        <button type="button" onClick={() => { setOtpStep(false); setOtp(""); setError(""); }} data-testid="admin-otp-back"
+                            className="w-full text-sm font-bold text-teal-700 hover:text-[#042F2E] transition-colors">
+                            Back to password
+                        </button>
+                    </form>
+                ) : (
                 <form onSubmit={submit} className="bg-white border border-teal-900/10 rounded-2xl p-8 space-y-5" data-testid="admin-login-form">
                     <div className="space-y-2">
                         <Label htmlFor="admin-email" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">Email</Label>
@@ -77,6 +126,7 @@ const AdminLogin = () => {
                         {!loading && <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />}
                     </button>
                 </form>
+                )}
             </div>
         </main>
     );
