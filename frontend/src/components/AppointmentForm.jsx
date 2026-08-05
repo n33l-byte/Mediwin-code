@@ -45,7 +45,11 @@ const AppointmentForm = ({ compact = false }) => {
             toast.success(t("form.success"));
             setForm({ name: "", phone: "", date: "", concern: "", message: "", email: "" });
         } catch (err) {
-            toast.error(t("form.error"));
+            if (err.response?.status === 429) {
+                toast.error(t("form.rateLimited"));
+            } else {
+                toast.error(t("form.error"));
+            }
         } finally {
             setLoading(false);
         }

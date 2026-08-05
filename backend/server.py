@@ -338,7 +338,6 @@ async def csrf_origin_check(request: Request, call_next):
         if origin:
             o = origin.rstrip("/")
             origin_host = urlparse(o).netloc
-            logger.warning(f"CSRF-DEBUG2 origin={o!r} origin_host={origin_host!r} host={request.headers.get('host')!r}")
             allowed = os.environ.get("FRONTEND_URL", "http://localhost:3000").rstrip("/")
             host = request.headers.get("host", "")
             fwd_host = request.headers.get("x-forwarded-host", "")
