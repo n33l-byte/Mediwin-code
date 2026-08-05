@@ -1,0 +1,36 @@
+{
+  "summary": "Final pre-handoff review for Mediwin Hospital. Backend regression suite (8 pytest cases) reused from iteration_1 — all 8 passed (appointments CRUD, admin auth good/bad, status transitions new→confirmed→done, cancelled rejected 422, logout jti-revoke). Frontend: comprehensive end-to-end on 7 routes plus admin flow — appointment form submits successfully on BOTH / (home) and /contact ('Appointment request received. We will call you shortly to confirm.'), missing-concern shows validation toast 'Please select a concern', wrong-password shows role=alert 'Invalid email or password', real login → dashboard renders stats (Total Requests=6, Latest Request date) + full appointment list with per-row Confirm/Mark Done actions, all 4 TEST_ appointments walked through new→confirmed→done and left in 'Done' state (cleanup complete), Refresh button reloads list, Logout returns to /admin, and direct visit to /admin/dashboard after logout correctly redirects to the Staff Login form. 404 page is branded with hospital nav + 'This page took a day off.' copy. Language toggle switches nav ('होम/हमारे बारे में/इलाज/संपर्क/विभाग'), footer body, and hero H1 to Hindi. Departments dropdown lists both dept pages. Mobile 375x760: ZERO horizontal overflow on all 7 routes (/, /about, /services, /contact, /departments/medicine-cardiology, /departments/gynaecology, /admin); hamburger menu opens with 18 visible links. WhatsApp float href = wa.me/918921493297 with pre-filled Hindi/English booking text. Hero image is .webp with fetchpriority=high. Facilities gallery on /about renders all 9 photos as .webp, 9/9 loaded. HealthTips renders 6 cards on Home. Reviews section renders.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Footer (Hindi)", "issues": ["'Visit' heading still shows 'पदारें' — carries over from iteration_1; likely typo of 'पधारें' (welcome) or should be 'हमसे मिलें'. Cosmetic only."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_backend_a11y_regression.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "SPEC vs CODE MISMATCH (documentation-only, not a bug): The review_request 'files_of_reference' and 'other_misc_info' list section order 'hero→marquee→about teaser→manifesto→services teaser→health tips→facilities→reviews→appointment form' AND data-testids 'name-input/phone-input/email-input/date-input/concern-select/submit-button/dashboard-refresh/dashboard-logout/appt-confirm-*/appt-done-*'. Actual Home.jsx renders: hero→marquee→about→manifesto→services→REVIEWS→HealthTips→appointment (Facilities is on /about only). Actual form testids are prefixed 'appointment-*' (appointment-name-input, appointment-phone-input, appointment-email-input, appointment-date-input, appointment-concern-select, appointment-submit-button, appointment-message-input). Dashboard testids are dashboard-refresh-button, dashboard-logout-button, appointment-row-<id>, appointment-status-<id>, appointment-confirm-<id>, appointment-done-<id>. Either update the internal testid reference doc so future testing agents use correct selectors, OR (if the spec is canonical) rename the testids in code. Recommend: keep code as-is and update the internal spec.",
+    "Homepage section order: reviews section currently precedes HealthTips; spec lists HealthTips before reviews. Confirm with client whether the current order (services → reviews → health tips → appointment) is intended or should be reordered to (services → health tips → reviews → appointment). Non-blocking.",
+    "(Cosmetic, carried over) Footer Hindi 'Visit' → 'पदारें' — verify spelling."
+  ],
+  "critical_code_review_comments": [
+    "server.py has a lingering debug log line: `logger.warning(f\"CSRF-DEBUG2 origin=... origin_host=... host=...\")` inside csrf_origin_check middleware — this fires on every POST/PUT/PATCH/DELETE and will spam production logs. Remove or downgrade to debug level before handoff.",
+    "server.py uses deprecated FastAPI `@app.on_event('startup'/'shutdown')` — FastAPI recommends `lifespan` context manager since 0.93+. Non-blocking but worth modernising before handoff.",
+    "server.py: `logger = logging.getLogger(__name__)` is defined AFTER it is first used inside seed_admin/send_staff_notification via module-level import order — imports work at runtime because functions are invoked later, but it is confusing. Consider moving logging setup to the top of the file.",
+    "AppointmentForm.jsx: `toast.error(t('form.error'))` catch-block masks server-side rate-limit (429) and CSRF-origin (403) with the same generic message. Consider surfacing specific messages for 429 (booking cooldown) to reduce user confusion when the 5/min limit fires.",
+    "Facilities is imported only in About.jsx — either intentionally moved off Home, OR a regression from a prior refactor. Confirm with client which is intended (spec still hints it should live on Home)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (8/8 pytest)", "frontend": "100% of review-request scenarios executed and passing"},
+  "test_credentials": "Admin staff@mediwinhospital.in / password loaded from backend/.env ADMIN_PASSWORD (quotes stripped, never written to reports).",
+  "seed_data_creation": "Created 2 TEST_ appointments this iteration via UI submissions (TEST_HomeUser via / homepage form, TEST_NoConcern via /contact form). Both were driven through new→confirmed→done via dashboard so the client's inbox is clean. All 4 pre-existing TEST_ rows in DB (including previous iteration's) are now in 'Done' state.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression suite lives at /app/backend/tests/test_backend_a11y_regression.py — reuse. ACTUAL data-testids (verified live 2026-01-05): form uses `appointment-{name,phone,email,date,message}-input`, `appointment-concern-select`, `appointment-submit-button`; dashboard uses `dashboard-heading`, `dashboard-refresh-button`, `dashboard-logout-button`, `dashboard-stat-total`, `dashboard-stat-latest`, `dashboard-appointments-list`, `appointment-row-<uuid>`, `appointment-status-<uuid>`, `appointment-confirm-<uuid>`, `appointment-done-<uuid>`; admin login uses `admin-email-input`, `admin-password-input`, `admin-login-submit`; float button is `whatsapp-float-button`; language toggle exists via `lang-toggle` or button[aria-label]. Section 'facilities-section' lives on /about, NOT on /. Successful-submit toast text is 'Appointment request received. We will call you shortly to confirm.' No-concern error toast text is 'Please select a concern'.",
+  "rca of the issue": "Review request listed testids like 'name-input', 'submit-button', 'appt-confirm-*' but the codebase actually uses 'appointment-*' prefixes and 'appointment-confirm-<uuid>' patterns. First test run's selector timeouts were purely due to the outdated spec — no code bug. Once selectors were corrected, every single review-request scenario passed. The only true code/spec ambiguity is (a) Facilities living on /about vs the spec placing it on /, and (b) the reviews↔HealthTips ordering — both require client confirmation, not a bug fix."
+}

@@ -2,15 +2,15 @@ import { Reveal } from "./Reveal";
 import { useLang } from "@/context/LanguageContext";
 
 const PHOTOS = [
-    { src: "/images/facility-operation-theatre.jpg", label: "fac1", wide: true },
-    { src: "/images/facility-nicu.jpg", label: "fac2" },
-    { src: "/images/facility-nursery.jpg", label: "fac3" },
-    { src: "/images/facility-critical-care.jpg", label: "fac4" },
-    { src: "/images/facility-consultation.jpg", label: "fac5" },
-    { src: "/images/facility-events.jpg", label: "fac6" },
-    { src: "/images/facility-nursing-team.jpg", label: "fac7" },
-    { src: "/images/facility-celebrations.jpg", label: "fac8" },
-    { src: "/images/facility-patient-stories.jpg", label: "fac9" },
+    { src: "/images/facility-operation-theatre.webp", label: "fac1", wide: true },
+    { src: "/images/facility-nicu.webp", label: "fac2" },
+    { src: "/images/facility-nursery.webp", label: "fac3" },
+    { src: "/images/facility-critical-care.webp", label: "fac4" },
+    { src: "/images/facility-consultation.webp", label: "fac5" },
+    { src: "/images/facility-events.webp", label: "fac6" },
+    { src: "/images/facility-nursing-team.webp", label: "fac7" },
+    { src: "/images/facility-celebrations.webp", label: "fac8" },
+    { src: "/images/facility-patient-stories.webp", label: "fac9" },
 ];
 
 const Facilities = () => {

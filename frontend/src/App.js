@@ -41,7 +41,7 @@ const SkipLink = () => {
 function App() {
     useEffect(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+        const lenis = new Lenis({ lerp: 0.14, smoothWheel: true });
         let rafId;
         const raf = (time) => {
             lenis.raf(time);

@@ -4,7 +4,7 @@ import AppointmentForm from "@/components/AppointmentForm";
 import { useLang } from "@/context/LanguageContext";
 import { useSEO } from "@/hooks/useSEO";
 
-const HOSPITAL_IMG = "/images/mediwin-hospital-exterior.jpg";
+const HOSPITAL_IMG = "/images/mediwin-hospital-exterior.webp";
 
 const Contact = () => {
     const { t } = useLang();

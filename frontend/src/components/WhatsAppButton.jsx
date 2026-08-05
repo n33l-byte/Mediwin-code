@@ -18,7 +18,7 @@ const WhatsAppButton = () => {
         aria-label="Chat on WhatsApp"
         initial={{ opacity: 0, scale: 0.5, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ delay: 1.6, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ delay: 1.0, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
         className="fixed bottom-6 right-6 z-50 group flex items-center gap-3"

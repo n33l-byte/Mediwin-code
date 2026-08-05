@@ -28,7 +28,7 @@ const REVIEWS = [
     { name: "Amit Mehra", text: "rev2" },
 ];
 
-const PORTRAIT = "/images/dr-rohit-bhagat-wide.jpg";
+const PORTRAIT = "/images/dr-rohit-bhagat-wide.webp";
 
 const Home = () => {
     const { t } = useLang();
@@ -59,7 +59,7 @@ const Home = () => {
                         <div className="relative mt-8">
                             <div className="absolute -bottom-3 -right-3 w-full h-full border border-teal-700/30 rounded-2xl" aria-hidden="true" />
                             <div className="relative overflow-hidden rounded-2xl aspect-[4/5]">
-                                <img src="/images/dr-rohit-bhagat-card.jpg" alt="Dr. Rohit Bhagat — Physician and Cardiologist" className="w-full h-full object-cover" loading="lazy" />
+                                <img src="/images/dr-rohit-bhagat-card.webp" alt="Dr. Rohit Bhagat — Physician and Cardiologist" className="w-full h-full object-cover" loading="lazy" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#042F2E]/50 via-transparent to-transparent" />
                                 <p className="absolute bottom-3 left-3 text-white text-xs font-bold leading-tight">Dr. Rohit Bhagat</p>
                             </div>
@@ -67,7 +67,7 @@ const Home = () => {
                         <div className="relative">
                             <div className="absolute -bottom-3 -right-3 w-full h-full border border-teal-700/30 rounded-2xl" aria-hidden="true" />
                             <div className="relative overflow-hidden rounded-2xl aspect-[4/5]">
-                                <img src="/images/dr-gunjan-gulati-card.jpg" alt="Dr. Gunjan Gulati — Gynecologist and Obstetrician" className="w-full h-full object-cover" loading="lazy" />
+                                <img src="/images/dr-gunjan-gulati-card.webp" alt="Dr. Gunjan Gulati — Gynecologist and Obstetrician" className="w-full h-full object-cover" loading="lazy" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#042F2E]/50 via-transparent to-transparent" />
                                 <p className="absolute bottom-3 left-3 text-white text-xs font-bold leading-tight">Dr. Gunjan Gulati</p>
                             </div>

@@ -35,7 +35,7 @@ const CONFIGS = {
                 "worksFor": HOSPITAL,
             },
         },
-        photo: "/images/dr-rohit-bhagat.jpg",
+        photo: "/images/dr-rohit-bhagat.webp",
         photoAlt: "Dr. Rohit Bhagat — Physician and Cardiologist, Mediwin Hospital",
         name: "Dr. Rohit Bhagat",
         qual: "doc.rohitQual",
@@ -43,9 +43,9 @@ const CONFIGS = {
         exp: "doc.rohitExp",
         services: SERVICES,
         gallery: [
-            { src: "/images/dr-rohit-bhagat-award.jpg", alt: "Dr. Rohit Bhagat honoured as faculty at P3C-2024" },
-            { src: "/images/dr-rohit-bhagat-wide.jpg", alt: "Dr. Rohit Bhagat at Mediwin Hospital" },
-            { src: "/images/dr-rohit-bhagat-card.jpg", alt: "Dr. Rohit Bhagat portrait" },
+            { src: "/images/dr-rohit-bhagat-award.webp", alt: "Dr. Rohit Bhagat honoured as faculty at P3C-2024" },
+            { src: "/images/dr-rohit-bhagat-wide.webp", alt: "Dr. Rohit Bhagat at Mediwin Hospital" },
+            { src: "/images/dr-rohit-bhagat-card.webp", alt: "Dr. Rohit Bhagat portrait" },
         ],
     },
     gynaecology: {
@@ -63,7 +63,7 @@ const CONFIGS = {
                 "worksFor": HOSPITAL,
             },
         },
-        photo: "/images/dr-gunjan-gulati.jpg",
+        photo: "/images/dr-gunjan-gulati.webp",
         photoAlt: "Dr. Gunjan Gulati — Gynecologist and Obstetrician, Mediwin Hospital",
         name: "Dr. Gunjan Gulati",
         qual: "doc.gunjanQual",
@@ -71,9 +71,9 @@ const CONFIGS = {
         exp: "doc.gunjanExp",
         services: GYNAE_SERVICES,
         gallery: [
-            { src: "/images/facility-operation-theatre.jpg", alt: "Operation theatre, Mediwin Hospital" },
-            { src: "/images/facility-nicu.jpg", alt: "NICU, Mediwin Hospital" },
-            { src: "/images/facility-nursery.jpg", alt: "Newborn nursery, Mediwin Hospital" },
+            { src: "/images/facility-operation-theatre.webp", alt: "Operation theatre, Mediwin Hospital" },
+            { src: "/images/facility-nicu.webp", alt: "NICU, Mediwin Hospital" },
+            { src: "/images/facility-nursery.webp", alt: "Newborn nursery, Mediwin Hospital" },
         ],
     },
 };

@@ -6,7 +6,7 @@ import ECGLine from "./ECGLine";
 import { useLang } from "@/context/LanguageContext";
 
 const LINE_KEYS = ["hero.line1", "hero.line2", "hero.line3"];
-const PORTRAIT = "/images/mediwin-hospital-hero.jpg";
+const PORTRAIT = "/images/mediwin-hospital-hero.webp";
 
 const KineticHero = () => {
     const { t } = useLang();
@@ -25,7 +25,7 @@ const KineticHero = () => {
                     <motion.p
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, delay: 0.1 }}
+                        transition={{ duration: 0.5, delay: 0.05 }}
                         className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-8"
                         data-testid="hero-overline"
                     >
@@ -39,7 +39,7 @@ const KineticHero = () => {
                                     className="block"
                                     initial={{ y: "110%" }}
                                     animate={{ y: 0 }}
-                                    transition={{ duration: 0.9, delay: 0.25 + i * 0.13, ease: [0.22, 1, 0.36, 1] }}
+                                    transition={{ duration: 0.65, delay: 0.12 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
                                 >
                                     {i === 2 ? <span className="text-teal-700">{line}</span> : line}
                                 </motion.span>
@@ -50,7 +50,7 @@ const KineticHero = () => {
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, delay: 0.8 }}
+                        transition={{ duration: 0.5, delay: 0.45 }}
                         className="mt-8 max-w-md text-base md:text-lg font-medium leading-relaxed text-slate-600"
                         data-testid="hero-subtext"
                     >
@@ -60,7 +60,7 @@ const KineticHero = () => {
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, delay: 0.95 }}
+                        transition={{ duration: 0.5, delay: 0.58 }}
                         className="mt-10 flex flex-wrap items-center gap-4"
                     >
                         <Link
@@ -84,7 +84,7 @@ const KineticHero = () => {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        transition={{ duration: 0.8, delay: 1.15 }}
+                        transition={{ duration: 0.6, delay: 0.72 }}
                         className="mt-12 flex items-center gap-3"
                         data-testid="hero-rating"
                     >
@@ -101,7 +101,7 @@ const KineticHero = () => {
                     <motion.div
                         initial={{ opacity: 0, y: 60 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                         className="relative"
                     >
                         <div className="absolute -top-4 -left-4 w-full h-full rounded-t-[999px] border border-teal-700/30" aria-hidden="true" />
@@ -110,6 +110,7 @@ const KineticHero = () => {
                                 src={PORTRAIT}
                                 alt="Mediwin Hospital — Multi-speciality hospital in Raj Nagar, Ghaziabad"
                                 className="w-full h-full object-cover"
+                                fetchpriority="high"
                                 data-testid="hero-portrait"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#042F2E]/40 via-transparent to-transparent" />
@@ -121,13 +122,13 @@ const KineticHero = () => {
                         <motion.div
                             initial={{ opacity: 0, x: -30 }}
                             animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.8, delay: 1.3, ease: [0.22, 1, 0.36, 1] }}
+                            transition={{ duration: 0.6, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
                             className="absolute -left-4 md:-left-10 bottom-16 bg-white/90 backdrop-blur-md rounded-2xl px-4 py-3 flex items-center gap-3 border border-teal-900/10 shadow-lg shadow-teal-900/5"
                             data-testid="hero-gunjan-card"
                         >
                             <span className="flex -space-x-3">
-                                <img src="/images/dr-rohit-bhagat-card.jpg" alt="Dr. Rohit Bhagat" className="w-11 h-11 rounded-full object-cover border-2 border-white" />
-                                <img src="/images/dr-gunjan-gulati-card.jpg" alt="Dr. Gunjan Gulati" className="w-11 h-11 rounded-full object-cover border-2 border-white" />
+                                <img src="/images/dr-rohit-bhagat-card.webp" alt="Dr. Rohit Bhagat" className="w-11 h-11 rounded-full object-cover border-2 border-white" />
+                                <img src="/images/dr-gunjan-gulati-card.webp" alt="Dr. Gunjan Gulati" className="w-11 h-11 rounded-full object-cover border-2 border-white" />
                             </span>
                             <span className="leading-tight">
                                 <span className="block text-xs font-bold text-[#042F2E]">{t("hero.doctors")}</span>

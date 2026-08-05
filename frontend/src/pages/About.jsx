@@ -6,7 +6,7 @@ import Facilities from "@/components/Facilities";
 import { useLang } from "@/context/LanguageContext";
 import { useSEO } from "@/hooks/useSEO";
 
-const PORTRAIT = "/images/dr-rohit-bhagat-hospital.jpg";
+const PORTRAIT = "/images/dr-rohit-bhagat-hospital.webp";
 
 const CREDENTIALS = [
     { icon: GraduationCap, title: "cr1t", text: "cr1x" },
@@ -80,7 +80,7 @@ const About = () => {
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 bg-[#FAFAFA] border border-teal-900/10 rounded-2xl p-8 md:p-10 items-center" data-testid="doctor-card-rohit">
                                 <div className="md:col-span-3">
                                     <div className="overflow-hidden rounded-xl aspect-square">
-                                        <img src="/images/dr-rohit-bhagat-card.jpg" alt="Dr. Rohit Bhagat — Physician and Cardiologist, Mediwin Hospital" className="w-full h-full object-cover" loading="lazy" />
+                                        <img src="/images/dr-rohit-bhagat-card.webp" alt="Dr. Rohit Bhagat — Physician and Cardiologist, Mediwin Hospital" className="w-full h-full object-cover" loading="lazy" />
                                     </div>
                                 </div>
                                 <div className="md:col-span-6">
@@ -103,7 +103,7 @@ const About = () => {
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 bg-[#FAFAFA] border border-teal-900/10 rounded-2xl p-8 md:p-10 items-center" data-testid="doctor-card-gunjan">
                                 <div className="md:col-span-3">
                                     <div className="overflow-hidden rounded-xl aspect-square">
-                                        <img src="/images/dr-gunjan-gulati-card.jpg" alt="Dr. Gunjan Gulati — Gynecologist and Obstetrician, Mediwin Hospital" className="w-full h-full object-cover" loading="lazy" data-testid="gunjan-photo" />
+                                        <img src="/images/dr-gunjan-gulati-card.webp" alt="Dr. Gunjan Gulati — Gynecologist and Obstetrician, Mediwin Hospital" className="w-full h-full object-cover" loading="lazy" data-testid="gunjan-photo" />
                                     </div>
                                 </div>
                                 <div className="md:col-span-6">
@@ -156,7 +156,7 @@ const About = () => {
                             <div className="md:col-span-7 relative">
                                 <div className="absolute -bottom-4 -right-4 w-full h-full border border-teal-700/30 rounded-2xl" aria-hidden="true" />
                                 <div className="relative overflow-hidden rounded-2xl aspect-[3/2]">
-                                    <img src="/images/dr-rohit-bhagat-award.jpg" alt="Dr. Rohit Bhagat honoured as faculty at P3C-2024" className="w-full h-full object-cover" loading="lazy" data-testid="about-award-image" />
+                                    <img src="/images/dr-rohit-bhagat-award.webp" alt="Dr. Rohit Bhagat honoured as faculty at P3C-2024" className="w-full h-full object-cover" loading="lazy" data-testid="about-award-image" />
                                     <div className="absolute inset-0 bg-gradient-to-t from-[#042F2E]/40 via-transparent to-transparent" />
                                 </div>
                             </div>
