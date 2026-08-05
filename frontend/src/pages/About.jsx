@@ -31,7 +31,7 @@ const About = () => {
         description: "Meet the doctors of Mediwin Hospital, Raj Nagar, Ghaziabad — Dr. Rohit Bhagat (Medicine & Cardiology) and Dr. Gunjan Gulati (Gynaecology). See our facilities, NICU and operation theatre.",
     });
     return (
-        <main className="pt-32 md:pt-40" data-testid="about-page">
+        <main id="main-content" tabIndex={-1} className="pt-32 md:pt-40" data-testid="about-page">
             <section className="max-w-7xl mx-auto px-6 md:px-10 pb-24 md:pb-32 relative">
                 <ECGLine className="absolute top-0 left-0 w-full h-20 opacity-[0.12] pointer-events-none" animate={false} />
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-end">

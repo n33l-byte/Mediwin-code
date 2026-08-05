@@ -57,18 +57,21 @@ const AppointmentForm = ({ compact = false }) => {
                 <div className="space-y-2">
                     <Label htmlFor="appt-name" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">{t("form.name")}</Label>
                     <Input id="appt-name" data-testid="appointment-name-input" required placeholder={t("form.namePh")}
+                        autoComplete="name"
                         value={form.name} onChange={set("name")} className={inputCls} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="appt-phone" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">{t("form.phone")}</Label>
                     <Input id="appt-phone" data-testid="appointment-phone-input" required type="tel" placeholder={t("form.phonePh")}
+                        autoComplete="tel" inputMode="tel"
                         value={form.phone} onChange={set("phone")} className={inputCls} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="appt-email" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">
-                        {t("form.email")} <span className="text-slate-400 normal-case tracking-normal">{t("form.optional")}</span>
+                        {t("form.email")} <span className="text-slate-500 normal-case tracking-normal">{t("form.optional")}</span>
                     </Label>
                     <Input id="appt-email" data-testid="appointment-email-input" type="email" placeholder={t("form.emailPh")}
+                        autoComplete="email"
                         value={form.email} onChange={set("email")} className={inputCls} />
                 </div>
                 <div className="space-y-2">
@@ -77,9 +80,9 @@ const AppointmentForm = ({ compact = false }) => {
                         value={form.date} onChange={set("date")} className={inputCls} />
                 </div>
                 <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">{t("form.concern")}</Label>
+                    <Label id="appt-concern-label" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">{t("form.concern")}</Label>
                     <Select value={form.concern} onValueChange={(v) => setForm({ ...form, concern: v })}>
-                        <SelectTrigger data-testid="appointment-concern-select" className={inputCls}>
+                        <SelectTrigger data-testid="appointment-concern-select" aria-labelledby="appt-concern-label" className={inputCls}>
                             <SelectValue placeholder={t("form.concernPh")} />
                         </SelectTrigger>
                         <SelectContent>
@@ -94,7 +97,7 @@ const AppointmentForm = ({ compact = false }) => {
             </div>
             <div className="space-y-2">
                 <Label htmlFor="appt-message" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">
-                    {t("form.message")} <span className="text-slate-400 normal-case tracking-normal">{t("form.optional")}</span>
+                    {t("form.message")} <span className="text-slate-500 normal-case tracking-normal">{t("form.optional")}</span>
                 </Label>
                 <Textarea id="appt-message" data-testid="appointment-message-input" rows={3}
                     placeholder={t("form.messagePh")}
@@ -104,6 +107,7 @@ const AppointmentForm = ({ compact = false }) => {
             <button
                 type="submit"
                 disabled={loading}
+                aria-busy={loading}
                 data-testid="appointment-submit-button"
                 className="btn-primary group inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] disabled:opacity-60 text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95"
             >

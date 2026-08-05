@@ -22,16 +22,16 @@ const Footer = () => {
                         </p>
                     </div>
                     <div className="md:col-span-3">
-                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-300 mb-6">Explore</p>
+                        <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-teal-300 mb-6">{t("ft.explore")}</h2>
                         <ul className="space-y-3 text-sm">
-                            <li><Link data-testid="footer-link-home" to="/" className="text-teal-100/80 hover:text-white transition-colors">Home</Link></li>
-                            <li><Link data-testid="footer-link-about" to="/about" className="text-teal-100/80 hover:text-white transition-colors">About Doctor</Link></li>
-                            <li><Link data-testid="footer-link-services" to="/services" className="text-teal-100/80 hover:text-white transition-colors">Treatments</Link></li>
-                            <li><Link data-testid="footer-link-contact" to="/contact" className="text-teal-100/80 hover:text-white transition-colors">Contact</Link></li>
+                            <li><Link data-testid="footer-link-home" to="/" className="text-teal-100/80 hover:text-white transition-colors">{t("nav.home")}</Link></li>
+                            <li><Link data-testid="footer-link-about" to="/about" className="text-teal-100/80 hover:text-white transition-colors">{t("nav.about")}</Link></li>
+                            <li><Link data-testid="footer-link-services" to="/services" className="text-teal-100/80 hover:text-white transition-colors">{t("nav.services")}</Link></li>
+                            <li><Link data-testid="footer-link-contact" to="/contact" className="text-teal-100/80 hover:text-white transition-colors">{t("nav.contact")}</Link></li>
                         </ul>
                     </div>
                     <div className="md:col-span-4">
-                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-300 mb-6">{t("ft.visit")}</p>
+                        <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-teal-300 mb-6">{t("ft.visit")}</h2>
                         <ul className="space-y-4 text-sm text-teal-100/80">
                             <li className="flex gap-3">
                                 <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-teal-300" />

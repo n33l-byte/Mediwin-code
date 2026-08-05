@@ -9,7 +9,7 @@ const NotFound = () => {
     });
 
     return (
-        <main className="min-h-screen flex items-center justify-center px-6 pt-20" data-testid="not-found-page">
+        <main id="main-content" tabIndex={-1} className="min-h-screen flex items-center justify-center px-6 pt-20" data-testid="not-found-page">
             <div className="text-center max-w-md">
                 <span className="inline-flex w-16 h-16 rounded-full bg-teal-50 border border-teal-900/10 items-center justify-center mb-8">
                     <HeartPulse className="w-8 h-8 text-teal-700" />

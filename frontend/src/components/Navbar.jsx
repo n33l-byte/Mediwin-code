@@ -24,6 +24,13 @@ const Navbar = () => {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [open]);
+
     return (
         <header className={`fixed top-0 inset-x-0 z-50 bg-[#FAFAFA]/85 backdrop-blur-xl border-b border-teal-900/10 transition-shadow duration-300 ${scrolled ? "shadow-lg shadow-teal-900/10" : ""}`}>
             <div className={`max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between transition-all duration-300 ${scrolled ? "h-16" : "h-20"}`}>
@@ -37,7 +44,7 @@ const Navbar = () => {
                     </span>
                 </Link>
 
-                <nav className="hidden md:flex items-center gap-8" data-testid="nav-links">
+                <nav className="hidden md:flex items-center gap-8" data-testid="nav-links" aria-label={t("a11y.primaryNav")}>
                     {links.map((l) => (
                         <NavLink
                             key={l.to}
@@ -52,9 +59,19 @@ const Navbar = () => {
                             {t(l.label)}
                         </NavLink>
                     ))}
-                    <div className="relative" onMouseEnter={() => setDeptOpen(true)} onMouseLeave={() => setDeptOpen(false)}>
+                    <div
+                        className="relative"
+                        onMouseEnter={() => setDeptOpen(true)}
+                        onMouseLeave={() => setDeptOpen(false)}
+                        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDeptOpen(false); }}
+                        onKeyDown={(e) => { if (e.key === "Escape") setDeptOpen(false); }}
+                    >
                         <button
                             data-testid="nav-departments-toggle"
+                            onClick={() => setDeptOpen(!deptOpen)}
+                            aria-expanded={deptOpen}
+                            aria-haspopup="true"
+                            aria-controls="nav-departments-menu"
                             className="inline-flex items-center gap-1 text-sm font-semibold tracking-wide text-slate-500 hover:text-[#042F2E] transition-colors duration-300"
                         >
                             {t("nav.departments")}
@@ -69,6 +86,7 @@ const Navbar = () => {
                                     transition={{ duration: 0.2 }}
                                     className="absolute top-full left-0 mt-2 w-64 bg-white border border-teal-900/10 rounded-xl shadow-lg shadow-teal-900/5 p-2"
                                     data-testid="nav-departments-menu"
+                                    id="nav-departments-menu"
                                 >
                                     <NavLink to="/departments/medicine-cardiology" data-testid="nav-link-medicine"
                                         className="block px-4 py-3 rounded-lg text-sm font-semibold text-[#042F2E] hover:bg-teal-50 transition-colors">
@@ -105,7 +123,9 @@ const Navbar = () => {
                     data-testid="nav-mobile-toggle"
                     onClick={() => setOpen(!open)}
                     className="md:hidden w-10 h-10 flex items-center justify-center text-[#042F2E]"
-                    aria-label="Toggle menu"
+                    aria-label={open ? t("a11y.menuClose") : t("a11y.menuOpen")}
+                    aria-expanded={open}
+                    aria-controls="nav-mobile-menu"
                 >
                     {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                 </button>
@@ -120,6 +140,8 @@ const Navbar = () => {
                         transition={{ duration: 0.3, ease: "easeOut" }}
                         className="md:hidden overflow-hidden border-t border-teal-900/10 bg-[#FAFAFA]"
                         data-testid="nav-mobile-menu"
+                        id="nav-mobile-menu"
+                        aria-label={t("a11y.mobileNav")}
                     >
                         <div className="px-6 py-6 flex flex-col gap-5">
                             {links.map((l) => (
@@ -128,17 +150,17 @@ const Navbar = () => {
                                     to={l.to}
                                     onClick={() => setOpen(false)}
                                     data-testid={`nav-mobile-link-${l.testid}`}
-                                    className="font-display text-2xl font-bold text-[#042F2E]"
+                                    className="font-display text-2xl font-bold text-[#042F2E] py-1.5"
                                 >
                                     {t(l.label)}
                                 </NavLink>
                             ))}
                             <NavLink to="/departments/medicine-cardiology" onClick={() => setOpen(false)}
-                                data-testid="nav-mobile-link-medicine" className="font-display text-2xl font-bold text-[#042F2E]">
+                                data-testid="nav-mobile-link-medicine" className="font-display text-2xl font-bold text-[#042F2E] py-1.5">
                                 {t("nav.deptMed")}
                             </NavLink>
                             <NavLink to="/departments/gynaecology" onClick={() => setOpen(false)}
-                                data-testid="nav-mobile-link-gynaecology" className="font-display text-2xl font-bold text-[#042F2E]">
+                                data-testid="nav-mobile-link-gynaecology" className="font-display text-2xl font-bold text-[#042F2E] py-1.5">
                                 {t("nav.deptGyn")}
                             </NavLink>
                             <div className="flex items-center gap-3">

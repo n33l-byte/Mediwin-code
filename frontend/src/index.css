@@ -51,6 +51,43 @@
     }
 }
 
+/* Skip to main content — visible only on keyboard focus */
+.skip-link {
+    position: fixed;
+    top: -100%;
+    left: 1rem;
+    z-index: 100;
+    background: #042F2E;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 9999px;
+    transition: top 0.2s ease;
+}
+.skip-link:focus-visible {
+    top: 1rem;
+}
+
+/* Remove mobile tap flash */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Respect reduced-motion preference: stop marquee, pings, pulses and transitions */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .rfm-marquee {
+        animation-play-state: paused !important;
+    }
+}
+
 /* Primary button shine sweep */
 .btn-primary {
     position: relative;

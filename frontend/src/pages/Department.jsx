@@ -85,7 +85,7 @@ const Department = ({ dept }) => {
     if (!cfg) return <Navigate to="/services" replace />;
 
     return (
-        <main className="pt-32 md:pt-40" data-testid={`department-${dept}`}>
+        <main id="main-content" tabIndex={-1} className="pt-32 md:pt-40" data-testid={`department-${dept}`}>
             <section className="max-w-7xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-end">
                     <div className="md:col-span-7">

@@ -49,7 +49,7 @@ const AdminDashboard = () => {
     };
 
     return (
-        <main className="pt-32 md:pt-36 pb-24 min-h-screen" data-testid="admin-dashboard">
+        <main id="main-content" tabIndex={-1} className="pt-32 md:pt-36 pb-24 min-h-screen" data-testid="admin-dashboard">
             <div className="max-w-7xl mx-auto px-6 md:px-10">
                 <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
                     <div>
@@ -105,15 +105,15 @@ const AdminDashboard = () => {
                                     {a.email && <p className="text-sm font-medium text-slate-500 mt-0.5">{a.email}</p>}
                                 </div>
                                 <div className="md:col-span-2">
-                                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Concern</p>
+                                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500">Concern</p>
                                     <p className="font-semibold text-[#042F2E]">{a.concern}</p>
                                 </div>
                                 <div className="md:col-span-2">
-                                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Preferred date</p>
+                                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500">Preferred date</p>
                                     <p className="font-semibold text-[#042F2E]">{a.date}</p>
                                 </div>
                                 <div className="md:col-span-2">
-                                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">Note</p>
+                                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500">Note</p>
                                     <p className="text-sm font-medium text-slate-600">{a.message || "—"}</p>
                                 </div>
                                 <div className="md:col-span-3 flex flex-wrap items-center gap-2 md:justify-end">

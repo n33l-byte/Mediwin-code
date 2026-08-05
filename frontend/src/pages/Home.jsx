@@ -48,7 +48,7 @@ const Home = () => {
     }, []);
 
     return (
-        <main data-testid="home-page">
+        <main id="main-content" tabIndex={-1} data-testid="home-page">
             <KineticHero />
             <EditorialMarquee />
 

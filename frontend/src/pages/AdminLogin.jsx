@@ -38,7 +38,7 @@ const AdminLogin = () => {
     };
 
     return (
-        <main className="min-h-screen flex items-center justify-center px-6 pt-20" data-testid="admin-login-page">
+        <main id="main-content" tabIndex={-1} className="min-h-screen flex items-center justify-center px-6 pt-20" data-testid="admin-login-page">
             <div className="w-full max-w-md">
                 <div className="flex items-center gap-3 mb-10">
                     <span className="w-12 h-12 rounded-full bg-[#042F2E] text-white flex items-center justify-center">
@@ -54,6 +54,7 @@ const AdminLogin = () => {
                     <div className="space-y-2">
                         <Label htmlFor="admin-email" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">Email</Label>
                         <Input id="admin-email" data-testid="admin-email-input" type="email" required
+                            autoComplete="username"
                             placeholder="staff@mediwinhospital.in" value={form.email}
                             onChange={(e) => setForm({ ...form, email: e.target.value })}
                             className="h-12 rounded-lg border-teal-900/15 focus-visible:ring-teal-700 font-medium" />
@@ -61,12 +62,13 @@ const AdminLogin = () => {
                     <div className="space-y-2">
                         <Label htmlFor="admin-password" className="text-xs font-bold uppercase tracking-[0.15em] text-[#042F2E]">Password</Label>
                         <Input id="admin-password" data-testid="admin-password-input" type="password" required
+                            autoComplete="current-password"
                             placeholder="••••••••" value={form.password}
                             onChange={(e) => setForm({ ...form, password: e.target.value })}
                             className="h-12 rounded-lg border-teal-900/15 focus-visible:ring-teal-700 font-medium" />
                     </div>
                     {error && (
-                        <p className="text-sm font-semibold text-red-600" data-testid="admin-login-error">{error}</p>
+                        <p role="alert" className="text-sm font-semibold text-red-600" data-testid="admin-login-error">{error}</p>
                     )}
                     <button type="submit" disabled={loading} data-testid="admin-login-submit"
                         className="group w-full inline-flex items-center justify-center gap-2 bg-teal-700 hover:bg-[#042F2E] disabled:opacity-60 text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95">

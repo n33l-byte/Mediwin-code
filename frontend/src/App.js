@@ -2,13 +2,14 @@ import { useEffect } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Lenis from "lenis";
+import { MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { AuthProvider } from "@/context/AuthContext";
-import { LangProvider } from "@/context/LanguageContext";
+import { LangProvider, useLang } from "@/context/LanguageContext";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import Department from "@/pages/Department";
@@ -28,8 +29,18 @@ const ScrollToTop = () => {
     return null;
 };
 
+const SkipLink = () => {
+    const { t } = useLang();
+    return (
+        <a href="#main-content" data-testid="skip-link" className="skip-link">
+            {t("a11y.skip")}
+        </a>
+    );
+};
+
 function App() {
     useEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
         let rafId;
         const raf = (time) => {
@@ -48,6 +59,8 @@ function App() {
             <BrowserRouter>
                 <LangProvider>
                 <AuthProvider>
+                <MotionConfig reducedMotion="user">
+                    <SkipLink />
                     <ScrollToTop />
                     <ScrollProgress />
                     <Navbar />
@@ -67,6 +80,7 @@ function App() {
                     <Footer />
                     <WhatsAppButton />
                     <Toaster position="top-center" richColors />
+                </MotionConfig>
                 </AuthProvider>
                 </LangProvider>
             </BrowserRouter>

@@ -40,7 +40,7 @@ const Services = () => {
         description: "Cardiology, diabetes, hypertension, thyroid, ECG, maternity, infertility & IUI, laparoscopic surgery and more at Mediwin Hospital, Raj Nagar, Ghaziabad. Open 24 hours.",
     });
     return (
-        <main className="pt-32 md:pt-40" data-testid="services-page">
+        <main id="main-content" tabIndex={-1} className="pt-32 md:pt-40" data-testid="services-page">
             <section className="max-w-7xl mx-auto px-6 md:px-10 pb-20 md:pb-28">
                 <Reveal>
                     <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-8">{t("sp.overline")}</p>
