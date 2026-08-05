@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import os
 import re
@@ -134,13 +135,26 @@ async def send_login_otp_email(code: str):
 </td></tr></table>""",
         "from_name": os.environ["EMAIL_FROM_NAME"],
     }
-    async with httpx.AsyncClient(timeout=30) as client:
-        resp = await client.post(
-            f"{EMAIL_BASE_URL}/api/v1/email/send",
-            headers={"X-Email-Key": os.environ["EMERGENT_EMAIL_KEY"]},
-            json=payload,
-        )
-    resp.raise_for_status()
+    delays = [0, 3, 6]
+    last_exc = None
+    for attempt, wait in enumerate(delays):
+        if wait:
+            await asyncio.sleep(wait)
+        try:
+            async with httpx.AsyncClient(timeout=30) as client:
+                resp = await client.post(
+                    f"{EMAIL_BASE_URL}/api/v1/email/send",
+                    headers={"X-Email-Key": os.environ["EMERGENT_EMAIL_KEY"]},
+                    json=payload,
+                )
+            resp.raise_for_status()
+            return
+        except Exception as e:
+            last_exc = e
+            status = getattr(getattr(e, "response", None), "status_code", None)
+            if status is not None and status != 429:
+                break
+    raise last_exc
 
 
 @api_router.post("/auth/login")
@@ -158,12 +172,14 @@ async def login(input: LoginInput, response: Response):
         "identifier": email,
         "code_hash": hash_password(code),
         "expires_at": (datetime.now(timezone.utc) + timedelta(minutes=OTP_EXPIRY_MINUTES)).isoformat(),
+        "ttl_at": datetime.now(timezone.utc) + timedelta(minutes=OTP_EXPIRY_MINUTES),
         "attempts": 0,
     })
     try:
         await send_login_otp_email(code)
-    except httpx.HTTPError as e:
+    except Exception as e:
         logger.error(f"Login OTP email failed: {e}")
+        await db.login_otps.delete_many({"identifier": email})
         raise HTTPException(status_code=503, detail="Could not send the login code. Please try again in a moment.")
     return {"otp_required": True, "email": admin_email}
 
@@ -188,6 +204,7 @@ async def verify_otp(input: OtpInput, response: Response):
         raise HTTPException(status_code=429, detail="Too many incorrect codes. Please sign in again.")
     if not verify_password(input.code, rec["code_hash"]):
         await db.login_otps.update_one({"identifier": email}, {"$inc": {"attempts": 1}})
+        await record_failed_attempt(email)
         raise HTTPException(status_code=401, detail="Incorrect code.")
     await db.login_otps.delete_one({"identifier": email})
     await db.login_attempts.delete_one({"identifier": email})
@@ -460,6 +477,7 @@ async def seed_admin():
     validate_password_strength(os.environ["ADMIN_PASSWORD"])
     await db.login_attempts.create_index("identifier")
     await db.login_otps.create_index("identifier")
+    await db.login_otps.create_index("ttl_at", expireAfterSeconds=0)
     await db.revoked_tokens.create_index("expires_at", expireAfterSeconds=0)
     admin_email = os.environ["ADMIN_EMAIL"].lower()
     existing = await db.users.find_one({"email": admin_email})

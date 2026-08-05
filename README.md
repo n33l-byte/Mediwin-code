@@ -24,6 +24,8 @@ All backend dependencies are pinned in `requirements.txt` (`pip freeze` output).
 - URL: `/admin` → login → `/admin/dashboard`
 - Email: `staff@mediwinhospital.in`
 - Password: stored ONLY in `backend/.env` as `ADMIN_PASSWORD` (never in code/chat)
+- TWO-STEP LOGIN (added 2026-08-05): after the correct password, a 6-digit code is emailed to the clinic inbox (`STAFF_NOTIFY_EMAIL` = mediwinhospital@gmail.com). Enter it within 10 minutes to finish signing in. Codes are single-use, max 5 wrong tries. Re-submitting the password sends a fresh code. Refreshing the page mid-login just means starting over (a new code is sent).
+- Note: the email service rate-limits bursts — if login says "Could not send the login code", wait a few minutes and try again. Normal daily use will never hit this.
 - Staff can mark requests **Confirmed** (sends the patient a confirmation email) or **Done**
 
 ### Updating doctor info
@@ -109,4 +111,4 @@ Tightly coupled to Emergent hosting — change these if migrating elsewhere:
 
 - **Frontend:** React 19 + Tailwind + framer-motion + lenis, bilingual (EN/HI via `i18n.js`), pages: Home, About Us, Treatments, 2 department pages, Contact, Admin (login + dashboard), 404
 - **Backend:** single-file FastAPI (`backend/server.py`) — appointments (public booking, rate-limited 5/min/IP), JWT cookie auth (12h, bcrypt, brute-force lockout, token revocation on logout), email hooks
-- **DB collections:** `appointments`, `users`, `login_attempts`, `revoked_tokens`
+- **DB collections:** `appointments`, `users`, `login_attempts`, `login_otps`, `revoked_tokens`
