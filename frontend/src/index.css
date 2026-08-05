@@ -106,6 +106,12 @@
     transform: translateX(110%);
 }
 
+/* Prevent stray horizontal scroll from off-screen entrance animations */
+html,
+body {
+    overflow-x: clip;
+}
+
 html.lenis,
 html.lenis body {
     height: auto;
