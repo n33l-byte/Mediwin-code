@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { HeartPulse, Phone, Menu, X, Languages, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -14,12 +14,19 @@ const links = [
 const Navbar = () => {
     const [open, setOpen] = useState(false);
     const [deptOpen, setDeptOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const { lang, setLang, t } = useLang();
     const toggleLang = () => setLang(lang === "en" ? "hi" : "en");
 
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 24);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
     return (
-        <header className="fixed top-0 inset-x-0 z-50 bg-[#FAFAFA]/85 backdrop-blur-xl border-b border-teal-900/10">
-            <div className="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+        <header className={`fixed top-0 inset-x-0 z-50 bg-[#FAFAFA]/85 backdrop-blur-xl border-b border-teal-900/10 transition-shadow duration-300 ${scrolled ? "shadow-lg shadow-teal-900/10" : ""}`}>
+            <div className={`max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between transition-all duration-300 ${scrolled ? "h-16" : "h-20"}`}>
                 <Link to="/" data-testid="nav-logo" className="flex items-center gap-3 group">
                     <span className="w-10 h-10 rounded-full bg-[#042F2E] text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                         <HeartPulse className="w-5 h-5" />

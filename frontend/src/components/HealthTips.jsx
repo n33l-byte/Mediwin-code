@@ -26,7 +26,7 @@ const HealthTips = () => {
                 {TIPS.map((tip, i) => (
                     <Reveal key={tip.n} delay={(i % 3) * 0.08}>
                         <article
-                            className="group bg-[#FAFAFA] border border-teal-900/10 rounded-xl p-8 h-full hover:border-teal-700/40 hover:-translate-y-1 transition-all duration-300"
+                            className="group bg-[#FAFAFA] border border-teal-900/10 rounded-xl p-8 h-full hover:border-teal-700/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/10 transition-all duration-300"
                             data-testid={`health-tip-card-${tip.n}`}
                         >
                             <div className="flex items-start justify-between mb-8">

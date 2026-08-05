@@ -14,6 +14,7 @@ import AdminDashboard from "@/pages/AdminDashboard";
 import Department from "@/pages/Department";
 import NotFound from "@/pages/NotFound";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import ScrollProgress from "@/components/ScrollProgress";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
@@ -48,6 +49,7 @@ function App() {
                 <LangProvider>
                 <AuthProvider>
                     <ScrollToTop />
+                    <ScrollProgress />
                     <Navbar />
                     <ErrorBoundary>
                         <Routes>

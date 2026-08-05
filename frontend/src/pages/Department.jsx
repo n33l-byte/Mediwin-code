@@ -104,7 +104,7 @@ const Department = ({ dept }) => {
                             <Link
                                 to="/contact"
                                 data-testid="department-book-button"
-                                className="group mt-10 inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95"
+                                className="btn-primary group mt-10 inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95"
                             >
                                 {t("dp.bookDept")}
                                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -146,7 +146,7 @@ const Department = ({ dept }) => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="department-services-grid">
                     {cfg.services.map((s, i) => (
                         <Reveal key={s.title} delay={(i % 3) * 0.06}>
-                            <div className="group bg-white border border-teal-900/10 rounded-xl p-8 h-full hover:border-teal-700/40 hover:-translate-y-1 transition-all duration-300">
+                            <div className="group bg-white border border-teal-900/10 rounded-xl p-8 h-full hover:border-teal-700/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/10 transition-all duration-300">
                                 <s.icon className="w-8 h-8 text-teal-700 mb-6 transition-transform duration-300 group-hover:scale-110" />
                                 <h3 className="font-display text-xl md:text-2xl font-bold tracking-tight text-[#042F2E]">{t(s.title)}</h3>
                                 <p className="mt-3 text-sm font-medium leading-relaxed text-slate-600">{t(s.text)}</p>

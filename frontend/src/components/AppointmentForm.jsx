@@ -105,7 +105,7 @@ const AppointmentForm = ({ compact = false }) => {
                 type="submit"
                 disabled={loading}
                 data-testid="appointment-submit-button"
-                className="group inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] disabled:opacity-60 text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95"
+                className="btn-primary group inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] disabled:opacity-60 text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95"
             >
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                 {t("form.submit")}

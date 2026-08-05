@@ -44,6 +44,29 @@
         background: #0f766e;
         color: #ffffff;
     }
+    :focus-visible {
+        outline: 2px solid #0f766e;
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+}
+
+/* Primary button shine sweep */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.25) 50%, transparent 60%);
+    transform: translateX(-110%);
+    transition: transform 0.6s ease;
+    pointer-events: none;
+}
+.btn-primary:hover::after {
+    transform: translateX(110%);
 }
 
 html.lenis,

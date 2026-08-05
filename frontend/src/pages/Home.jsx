@@ -148,7 +148,7 @@ const Home = () => {
                             <Link
                                 to="/services"
                                 data-testid={`home-service-card-${s.title.toLowerCase().replace(/\s+/g, "-")}`}
-                                className="group block bg-white border border-teal-900/10 rounded-xl p-8 h-full hover:border-teal-700/40 hover:-translate-y-1 transition-all duration-300"
+                                className="group block bg-white border border-teal-900/10 rounded-xl p-8 h-full hover:border-teal-700/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/10 transition-all duration-300"
                             >
                                 <s.icon className="w-8 h-8 text-teal-700 mb-6 transition-transform duration-300 group-hover:scale-110" />
                                 <h3 className="font-display text-xl font-bold tracking-tight text-[#042F2E]">{t(s.title)}</h3>

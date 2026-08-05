@@ -201,7 +201,7 @@ const About = () => {
                     <Link
                         to="/contact"
                         data-testid="about-book-button"
-                        className="group inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95"
+                        className="btn-primary group inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] text-white font-bold px-8 py-4 rounded-full transition-colors duration-300 active:scale-95"
                     >
                         {t("ab.book")}
                         <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

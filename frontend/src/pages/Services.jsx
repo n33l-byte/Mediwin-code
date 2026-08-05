@@ -67,7 +67,7 @@ const Services = () => {
                     {SERVICES.map((s, i) => (
                         <Reveal key={s.title} delay={(i % 4) * 0.06} className={s.tall ? "md:row-span-2" : ""}>
                             <div
-                                className={`group bg-white border border-teal-900/10 rounded-xl p-8 h-full flex flex-col hover:border-teal-700/40 hover:-translate-y-1 transition-all duration-300 ${s.tall ? "justify-between" : ""}`}
+                                className={`group bg-white border border-teal-900/10 rounded-xl p-8 h-full flex flex-col hover:border-teal-700/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/10 transition-all duration-300 ${s.tall ? "justify-between" : ""}`}
                                 data-testid={`service-card-${s.title.toLowerCase().replace(/[^a-z]+/g, "-")}`}
                             >
                                 <div>
@@ -97,7 +97,7 @@ const Services = () => {
                     {GYNAE_SERVICES.map((s, i) => (
                         <Reveal key={s.title} delay={(i % 3) * 0.06}>
                             <div
-                                className="group bg-white border border-teal-900/10 rounded-xl p-8 h-full hover:border-teal-700/40 hover:-translate-y-1 transition-all duration-300"
+                                className="group bg-white border border-teal-900/10 rounded-xl p-8 h-full hover:border-teal-700/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/10 transition-all duration-300"
                                 data-testid={`service-card-${s.title}`}
                             >
                                 <s.icon className="w-8 h-8 text-teal-700 mb-6 transition-transform duration-300 group-hover:scale-110" />
