@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Star, Quote, HeartPulse, ShieldCheck, Droplet
 import KineticHero from "@/components/KineticHero";
 import EditorialMarquee from "@/components/EditorialMarquee";
 import HealthTips from "@/components/HealthTips";
+import Specialities from "@/components/Specialities";
 import { Reveal } from "@/components/Reveal";
 import AppointmentForm from "@/components/AppointmentForm";
 import { useLang } from "@/context/LanguageContext";
@@ -96,6 +97,8 @@ const Home = () => {
                     </Reveal>
                 </div>
             </section>
+
+            <Specialities />
 
             {/* Manifesto chapters */}
             <section className="bg-white border-y border-teal-900/10 py-24 md:py-32" data-testid="manifesto-section">

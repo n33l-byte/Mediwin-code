@@ -3,6 +3,7 @@ import { ArrowRight, GraduationCap, Hospital, Award, Star, BadgeCheck } from "lu
 import { Reveal } from "@/components/Reveal";
 import ECGLine from "@/components/ECGLine";
 import Facilities from "@/components/Facilities";
+import Doctors from "@/components/Doctors";
 import { useLang } from "@/context/LanguageContext";
 import { useSEO } from "@/hooks/useSEO";
 
@@ -75,54 +76,7 @@ const About = () => {
                             {t("doc.heading")}
                         </h2>
                     </Reveal>
-                    <div className="mt-14 space-y-6">
-                        <Reveal>
-                            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 bg-[#FAFAFA] border border-teal-900/10 rounded-2xl p-8 md:p-10 items-center" data-testid="doctor-card-rohit">
-                                <div className="md:col-span-3">
-                                    <div className="overflow-hidden rounded-xl aspect-square">
-                                        <img src="/images/dr-rohit-bhagat-card.webp" alt="Dr. Rohit Bhagat — Physician and Cardiologist, Mediwin Hospital" className="w-full h-full object-cover" loading="lazy" />
-                                    </div>
-                                </div>
-                                <div className="md:col-span-6">
-                                    <span className="inline-block text-[11px] font-bold uppercase tracking-[0.15em] bg-teal-700 text-white px-3 py-1 rounded-full mb-4">{t("doc.featured")}</span>
-                                    <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-[#042F2E]">Dr. Rohit Bhagat</h3>
-                                    <p className="mt-1 text-sm font-bold text-teal-700">MBBS, MD — General Medicine</p>
-                                    <p className="mt-3 text-sm font-medium text-slate-600 leading-relaxed">{t("doc.rohitRole")}</p>
-                                    <p className="mt-2 text-sm font-semibold text-slate-500">{t("doc.rohitExp")}</p>
-                                </div>
-                                <div className="md:col-span-3 md:text-right">
-                                    <Link to="/contact" data-testid="doctor-book-rohit"
-                                        className="group inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] text-white font-bold px-6 py-3.5 rounded-full transition-colors duration-300 active:scale-95">
-                                        {t("doc.book")}
-                                        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                                    </Link>
-                                </div>
-                            </div>
-                        </Reveal>
-                        <Reveal delay={0.1}>
-                            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 bg-[#FAFAFA] border border-teal-900/10 rounded-2xl p-8 md:p-10 items-center" data-testid="doctor-card-gunjan">
-                                <div className="md:col-span-3">
-                                    <div className="overflow-hidden rounded-xl aspect-square">
-                                        <img src="/images/dr-gunjan-gulati-card.webp" alt="Dr. Gunjan Gulati — Gynecologist and Obstetrician, Mediwin Hospital" className="w-full h-full object-cover" loading="lazy" data-testid="gunjan-photo" />
-                                    </div>
-                                </div>
-                                <div className="md:col-span-6">
-                                    <h3 className="font-display text-2xl md:text-3xl font-bold tracking-tight text-[#042F2E]">Dr. Gunjan Gulati</h3>
-                                    <p className="mt-1 text-sm font-bold text-teal-700">{t("doc.gunjanQual")}</p>
-                                    <p className="mt-3 text-sm font-medium text-slate-600 leading-relaxed">{t("doc.gunjanRole")}</p>
-                                    <p className="mt-2 text-sm font-semibold text-slate-500">{t("doc.gunjanExp")}</p>
-                                    <p className="mt-1 text-sm font-semibold text-slate-500">{t("doc.gunjanFee")}</p>
-                                </div>
-                                <div className="md:col-span-3 md:text-right">
-                                    <Link to="/contact" data-testid="doctor-book-gunjan"
-                                        className="group inline-flex items-center gap-2 border border-teal-900/20 hover:border-teal-700 text-[#042F2E] font-bold px-6 py-3.5 rounded-full transition-colors duration-300 active:scale-95">
-                                        {t("doc.book")}
-                                        <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                                    </Link>
-                                </div>
-                            </div>
-                        </Reveal>
-                    </div>
+                    <Doctors />
                 </div>
             </section>
 

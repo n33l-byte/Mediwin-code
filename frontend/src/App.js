@@ -72,6 +72,10 @@ function App() {
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/departments/medicine-cardiology" element={<Department dept="medicine" />} />
                         <Route path="/departments/gynaecology" element={<Department dept="gynaecology" />} />
+                        <Route path="/departments/orthopaedics" element={<Department dept="orthopaedics" />} />
+                        <Route path="/departments/radiology" element={<Department dept="radiology" />} />
+                        <Route path="/departments/ent" element={<Department dept="ent" />} />
+                        <Route path="/departments/psychiatry" element={<Department dept="psychiatry" />} />
                         <Route path="*" element={<NotFound />} />
                         <Route path="/admin" element={<AdminLogin />} />
                         <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />

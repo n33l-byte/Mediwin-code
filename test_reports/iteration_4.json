@@ -1,0 +1,50 @@
+{
+  "summary": "Frontend-only regression for the 2->7 doctor expansion. Verified all 7 doctor cards on /about with correct testids (doctor-card-{rohit,gunjan,vinay,arora,juneja,raina,yadav}), avatar initials (VB/AA/IJ/DR/TY) for photoless doctors, real photos for Rohit & Gunjan, per-card book/dept links, coverage note. All 7 timing strings match review-request exactly (Rohit Mon-Fri 10:30-1 & 5:30-7 . Sun 10-1 . Sat closed; Gunjan Mon/Wed/Fri 10-1 & 5:30-6:30 . Tue/Thu/Sun 10-1 . Sat closed; Vinay Mon-Sat 10-1 & 6-7; Arora Mon-Sat 6-8; Juneja Mon-Sat 6-8; Raina/Yadav By appointment). Dr. Vinay Bhagat shows as CURRENT doctor with 'Senior Physician' spec. Home specialities-section renders 6 speciality-link tiles (med/gyn/ortho/radio/ent/psych) + speciality-inpatient-note. All 6 department pages render (/departments/medicine-cardiology, gynaecology, orthopaedics, radiology, ent, psychiatry) with correct page titles and department-specific headings. medicine-cardiology page shows department-extra-doctor strip with 'VB' avatar, 'Dr. Vinay Bhagat', 'Senior Physician', 'Mon-Sat 10 AM-1 PM & 6-7 PM'. /services has more-departments-links (4 pills: dept-ortho/radio/ent/psych). Desktop Departments dropdown opens on click, all 6 nav-link-{medicine,gynaecology,orthopaedics,radiology,ent,psychiatry} visible with correct hrefs; Escape closes dropdown (aria-expanded=false). Mobile menu at 375px opens, all 6 nav-mobile-link-* visible; tap on nav-mobile-link-orthopaedics closes menu and navigates to /departments/orthopaedics. Hindi toggle on /about correctly renders Vinay card as 'वरिष्ठ फिज़िशियन' with 'सोम-शनि सुबह 10-1 और शाम 6-7'. /sitemap.xml served with exactly 10 <loc> entries including all 4 new departments. Booking backend smoke: POST /api/appointments returned 200 with id 6432d9c9-... (TEST_iteration4).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "public/index.html JSON-LD Hospital schema",
+        "issue": "Schema physician roster is out of date - lists only 2 doctors under 'member' (Rohit Bhagat, Gunjan Gulati). Review-request explicitly states 'physician array has 7 entries' (Rohit, Gunjan, Vinay, Arora, Juneja, Raina, Yadav). Also uses key 'member' rather than the standard 'physician' property for a Hospital schema.org type. medicalSpecialty array is also stale (Internal Medicine, Cardiology, Gynecology, Obstetrics only - missing Orthopaedics, Radiology, ENT/Otolaryngology, Psychiatry).",
+        "selector": "script[type='application/ld+json'] in /app/frontend/public/index.html lines 41-63",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Mobile 375px on /about and /departments/radiology",
+        "issues": [
+          "document.documentElement.scrollWidth=538 vs clientWidth=375 (163px extra scrollable width). No visible element is bounded past the viewport (bounding-rect scan returned 0 elements exceeding vw+2). Visually the layout is clean (see screenshots), so this is almost certainly an off-screen Reveal/Framer-motion transform (element starts at translateX(...) beyond viewport before animating in) or a horizontally-scrollable inner container. Users on some Android browsers may still see a faint horizontal scrollbar. Low priority - consider adding `overflow-x-hidden` on <body> or on the Reveal wrapper as a defensive fix."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/test_reports/iteration_4.json"
+  ],
+  "action_items": [
+    "HIGH: Update /app/frontend/public/index.html JSON-LD Hospital schema - expand 'member' array to 7 physicians (Rohit Bhagat, Gunjan Gulati, Vinay Bhagat, Arunabh Arora, Isha Juneja, Raina, Tarun Yadav) each with correct medicalSpecialty. Consider renaming property from 'member' to 'physician' (schema.org Hospital.physician) or add both. Also extend medicalSpecialty top-level array to include Orthopaedics, Radiology, Otolaryngology, Psychiatry.",
+    "LOW: Investigate & mitigate mobile horizontal scroll on /about and /departments/radiology (scrollWidth 538 vs vw 375). Likely a Reveal component initial transform not clipped. Add `overflow-x-hidden` on body or on Reveal wrapper."
+  ],
+  "critical_code_review_comments": [
+    "public/index.html schema stale — the SEO/structured-data payload does not reflect the 7-doctor roster that Doctors.jsx and doctors.js already expose to end users. This is exactly the kind of drift the review-request called out.",
+    "i18n.js has duplicate keys (dp.med.overline, dp.med.heading, dp.med.intro, dp.gyn.overline, dp.gyn.heading, dp.gyn.intro, dp.services, dp.gallery, dp.bookDept, doc.rohitQual) — harmless because both copies are identical, but noisy and error-prone. Deduplicate on next pass.",
+    "Consider moving the JSON-LD schema out of the static index.html and generating it from src/data/doctors.js at build/render time so the roster never goes stale again."
+  ],
+  "updated_files": [],
+  "success_rate": {
+    "backend": "100% (booking smoke POST /api/appointments -> 200)",
+    "frontend": "95% (all UI/routing/i18n/testid checks pass; JSON-LD schema regression + mobile scrollWidth are the only failures)"
+  },
+  "test_credentials": "Not used this iteration (frontend-only, admin login not exercised).",
+  "seed_data_creation": "1 TEST_iteration4 appointment created via API (id 6432d9c9-7865-431d-a4b9-71e27f50fd2b). Left in 'new' status - main agent may want to mark 'done' via admin API for cleanup.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "The 7-doctor UI is fully wired - Doctors.jsx, Specialities.jsx, Department.jsx (medicine/gynaecology/orthopaedics/radiology/ent/psychiatry configs with extraDoctors on medicine), Services.jsx more-departments-links, Navbar dropdown + mobile menu all render correctly. Only real gap is the JSON-LD schema in public/index.html which still lists 2 physicians under 'member' - fix that + optionally the medicalSpecialty top-level array. Booking backend still works (200 on POST /api/appointments with fields name/phone/date/concern/message; email is optional and must be omitted or a valid address - empty string fails 422). Admin OTP flow unchanged from iteration_3 - use /app/scripts/inject_otp.py 424242 if you need to log in.",
+  "rca of the issue": "Schema regression: when the roster grew from 2 to 7 doctors, doctors.js + i18n.js + Doctors.jsx were updated but public/index.html JSON-LD payload was not. The review-request explicitly listed all 7 names but the code change missed the static HTML. Fix is a one-file edit to expand the 'member' array (or rename to 'physician') with the 5 additional entries."
+}

@@ -3,6 +3,8 @@ import {
     ArrowRight, HeartPulse, ShieldCheck, Droplets, Gauge, Heart,
     Activity, Monitor, Thermometer, Stethoscope,
     Baby, HeartHandshake, Scissors, ScanLine, ShieldPlus, Venus,
+    Bandage, Bone, PersonStanding, Dumbbell, Radiation, Waves, Syringe,
+    Ear, Wind, AudioLines, Compass, Volume2, Brain, MoonStar, Smile, MessagesSquare,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import EditorialMarquee from "@/components/EditorialMarquee";
@@ -28,6 +30,42 @@ export const GYNAE_SERVICES = [
     { icon: ScanLine, title: "gs4t", text: "gs4x" },
     { icon: ShieldPlus, title: "gs5t", text: "gs5x" },
     { icon: Venus, title: "gs6t", text: "gs6x" },
+];
+
+export const ORTHO_SERVICES = [
+    { icon: Bandage, title: "os1t", text: "os1x" },
+    { icon: Bone, title: "os2t", text: "os2x" },
+    { icon: PersonStanding, title: "os3t", text: "os3x" },
+    { icon: Dumbbell, title: "os4t", text: "os4x" },
+    { icon: ShieldPlus, title: "os5t", text: "os5x" },
+    { icon: Activity, title: "os6t", text: "os6x" },
+];
+
+export const RADIO_SERVICES = [
+    { icon: ScanLine, title: "rs1t", text: "rs1x" },
+    { icon: Baby, title: "rs2t", text: "rs2x" },
+    { icon: Radiation, title: "rs3t", text: "rs3x" },
+    { icon: Waves, title: "rs4t", text: "rs4x" },
+    { icon: HeartPulse, title: "rs5t", text: "rs5x" },
+    { icon: Syringe, title: "rs6t", text: "rs6x" },
+];
+
+export const ENT_SERVICES = [
+    { icon: Ear, title: "es1t", text: "es1x" },
+    { icon: Wind, title: "es2t", text: "es2x" },
+    { icon: AudioLines, title: "es3t", text: "es3x" },
+    { icon: Compass, title: "es4t", text: "es4x" },
+    { icon: Volume2, title: "es5t", text: "es5x" },
+    { icon: Baby, title: "es6t", text: "es6x" },
+];
+
+export const PSYCH_SERVICES = [
+    { icon: Brain, title: "ps1t", text: "ps1x" },
+    { icon: HeartHandshake, title: "ps2t", text: "ps2x" },
+    { icon: MoonStar, title: "ps3t", text: "ps3x" },
+    { icon: ShieldCheck, title: "ps4t", text: "ps4x" },
+    { icon: Smile, title: "ps5t", text: "ps5x" },
+    { icon: MessagesSquare, title: "ps6t", text: "ps6x" },
 ];
 
 const ECG_IMG =
@@ -107,6 +145,32 @@ const Services = () => {
                         </Reveal>
                     ))}
                 </div>
+
+                <Reveal className="mt-20">
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] text-teal-700 mb-8">{t("spec.overline")}</p>
+                    <div className="flex flex-wrap gap-4" data-testid="more-departments-links">
+                        <Link to="/departments/orthopaedics" data-testid="dept-ortho"
+                            className="group inline-flex items-center gap-2 border border-teal-900/20 hover:border-teal-700 text-[#042F2E] text-sm font-bold px-5 py-3 rounded-full transition-colors duration-300">
+                            {t("dept.ortho")}
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                        </Link>
+                        <Link to="/departments/radiology" data-testid="dept-radio"
+                            className="group inline-flex items-center gap-2 border border-teal-900/20 hover:border-teal-700 text-[#042F2E] text-sm font-bold px-5 py-3 rounded-full transition-colors duration-300">
+                            {t("dept.radio")}
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                        </Link>
+                        <Link to="/departments/ent" data-testid="dept-ent"
+                            className="group inline-flex items-center gap-2 border border-teal-900/20 hover:border-teal-700 text-[#042F2E] text-sm font-bold px-5 py-3 rounded-full transition-colors duration-300">
+                            {t("dept.ent")}
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                        </Link>
+                        <Link to="/departments/psychiatry" data-testid="dept-psych"
+                            className="group inline-flex items-center gap-2 border border-teal-900/20 hover:border-teal-700 text-[#042F2E] text-sm font-bold px-5 py-3 rounded-full transition-colors duration-300">
+                            {t("dept.psych")}
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                        </Link>
+                    </div>
+                </Reveal>
             </section>
 
             <section className="bg-[#042F2E] text-white py-24 md:py-32">

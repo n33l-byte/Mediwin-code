@@ -96,6 +96,22 @@ const Navbar = () => {
                                         className="block px-4 py-3 rounded-lg text-sm font-semibold text-[#042F2E] hover:bg-teal-50 transition-colors">
                                         {t("nav.deptGyn")}
                                     </NavLink>
+                                    <NavLink to="/departments/orthopaedics" data-testid="nav-link-orthopaedics"
+                                        className="block px-4 py-3 rounded-lg text-sm font-semibold text-[#042F2E] hover:bg-teal-50 transition-colors">
+                                        {t("nav.deptOrtho")}
+                                    </NavLink>
+                                    <NavLink to="/departments/radiology" data-testid="nav-link-radiology"
+                                        className="block px-4 py-3 rounded-lg text-sm font-semibold text-[#042F2E] hover:bg-teal-50 transition-colors">
+                                        {t("nav.deptRadio")}
+                                    </NavLink>
+                                    <NavLink to="/departments/ent" data-testid="nav-link-ent"
+                                        className="block px-4 py-3 rounded-lg text-sm font-semibold text-[#042F2E] hover:bg-teal-50 transition-colors">
+                                        {t("nav.deptEnt")}
+                                    </NavLink>
+                                    <NavLink to="/departments/psychiatry" data-testid="nav-link-psychiatry"
+                                        className="block px-4 py-3 rounded-lg text-sm font-semibold text-[#042F2E] hover:bg-teal-50 transition-colors">
+                                        {t("nav.deptPsych")}
+                                    </NavLink>
                                 </motion.div>
                             )}
                         </AnimatePresence>
@@ -162,6 +178,22 @@ const Navbar = () => {
                             <NavLink to="/departments/gynaecology" onClick={() => setOpen(false)}
                                 data-testid="nav-mobile-link-gynaecology" className="font-display text-2xl font-bold text-[#042F2E] py-1.5">
                                 {t("nav.deptGyn")}
+                            </NavLink>
+                            <NavLink to="/departments/orthopaedics" onClick={() => setOpen(false)}
+                                data-testid="nav-mobile-link-orthopaedics" className="font-display text-2xl font-bold text-[#042F2E] py-1.5">
+                                {t("nav.deptOrtho")}
+                            </NavLink>
+                            <NavLink to="/departments/radiology" onClick={() => setOpen(false)}
+                                data-testid="nav-mobile-link-radiology" className="font-display text-2xl font-bold text-[#042F2E] py-1.5">
+                                {t("nav.deptRadio")}
+                            </NavLink>
+                            <NavLink to="/departments/ent" onClick={() => setOpen(false)}
+                                data-testid="nav-mobile-link-ent" className="font-display text-2xl font-bold text-[#042F2E] py-1.5">
+                                {t("nav.deptEnt")}
+                            </NavLink>
+                            <NavLink to="/departments/psychiatry" onClick={() => setOpen(false)}
+                                data-testid="nav-mobile-link-psychiatry" className="font-display text-2xl font-bold text-[#042F2E] py-1.5">
+                                {t("nav.deptPsych")}
                             </NavLink>
                             <div className="flex items-center gap-3">
                                 <a
