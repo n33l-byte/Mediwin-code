@@ -27,6 +27,7 @@ const Footer = () => {
                             <li><Link data-testid="footer-link-home" to="/" className="text-teal-100/80 hover:text-white transition-colors">{t("nav.home")}</Link></li>
                             <li><Link data-testid="footer-link-about" to="/about" className="text-teal-100/80 hover:text-white transition-colors">{t("nav.about")}</Link></li>
                             <li><Link data-testid="footer-link-services" to="/services" className="text-teal-100/80 hover:text-white transition-colors">{t("nav.services")}</Link></li>
+                            <li><Link data-testid="footer-link-timings" to="/timings" className="text-teal-100/80 hover:text-white transition-colors">{t("nav.timings")}</Link></li>
                             <li><Link data-testid="footer-link-contact" to="/contact" className="text-teal-100/80 hover:text-white transition-colors">{t("nav.contact")}</Link></li>
                         </ul>
                     </div>

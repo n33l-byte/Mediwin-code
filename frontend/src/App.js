@@ -13,6 +13,7 @@ import { LangProvider, useLang } from "@/context/LanguageContext";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import Department from "@/pages/Department";
+import Timings from "@/pages/Timings";
 import NotFound from "@/pages/NotFound";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -76,6 +77,7 @@ function App() {
                         <Route path="/departments/radiology" element={<Department dept="radiology" />} />
                         <Route path="/departments/ent" element={<Department dept="ent" />} />
                         <Route path="/departments/psychiatry" element={<Department dept="psychiatry" />} />
+                        <Route path="/timings" element={<Timings />} />
                         <Route path="*" element={<NotFound />} />
                         <Route path="/admin" element={<AdminLogin />} />
                         <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />

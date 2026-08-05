@@ -75,6 +75,11 @@ const About = () => {
                         <h2 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-none text-[#042F2E]">
                             {t("doc.heading")}
                         </h2>
+                        <Link to="/timings" data-testid="doctors-schedule-link"
+                            className="group mt-6 inline-flex items-center gap-2 text-teal-700 font-bold border-b-2 border-teal-700/30 hover:border-teal-700 pb-1 transition-colors">
+                            {t("tm.viewSchedule")}
+                            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        </Link>
                     </Reveal>
                     <Doctors />
                 </div>

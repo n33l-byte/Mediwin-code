@@ -1,3 +1,5 @@
+export const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+
 export const DOCTORS = [
     {
         id: "rohit",
@@ -10,6 +12,15 @@ export const DOCTORS = [
         time: "doc.rohitTime",
         dept: "/departments/medicine-cardiology",
         featured: true,
+        schedule: {
+            mon: ["10:30 AM–1 PM", "5:30–7 PM"],
+            tue: ["10:30 AM–1 PM", "5:30–7 PM"],
+            wed: ["10:30 AM–1 PM", "5:30–7 PM"],
+            thu: ["10:30 AM–1 PM", "5:30–7 PM"],
+            fri: ["10:30 AM–1 PM", "5:30–7 PM"],
+            sat: [],
+            sun: ["10 AM–1 PM"],
+        },
     },
     {
         id: "gunjan",
@@ -21,6 +32,15 @@ export const DOCTORS = [
         qual: "doc.gunjanQual",
         time: "doc.gunjanTime",
         dept: "/departments/gynaecology",
+        schedule: {
+            mon: ["10 AM–1 PM", "5:30–6:30 PM"],
+            tue: ["10 AM–1 PM"],
+            wed: ["10 AM–1 PM", "5:30–6:30 PM"],
+            thu: ["10 AM–1 PM"],
+            fri: ["10 AM–1 PM", "5:30–6:30 PM"],
+            sat: [],
+            sun: ["10 AM–1 PM"],
+        },
     },
     {
         id: "vinay",
@@ -31,6 +51,15 @@ export const DOCTORS = [
         role: "doc.vinayRole",
         time: "doc.vinayTime",
         dept: "/departments/medicine-cardiology",
+        schedule: {
+            mon: ["10 AM–1 PM", "6–7 PM"],
+            tue: ["10 AM–1 PM", "6–7 PM"],
+            wed: ["10 AM–1 PM", "6–7 PM"],
+            thu: ["10 AM–1 PM", "6–7 PM"],
+            fri: ["10 AM–1 PM", "6–7 PM"],
+            sat: ["10 AM–1 PM", "6–7 PM"],
+            sun: [],
+        },
     },
     {
         id: "arora",
@@ -38,8 +67,18 @@ export const DOCTORS = [
         initials: "AA",
         photo: null,
         spec: "doc.aroraSpec",
+        role: "doc.aroraRole",
         time: "doc.aroraTime",
         dept: "/departments/orthopaedics",
+        schedule: {
+            mon: ["6–8 PM"],
+            tue: ["6–8 PM"],
+            wed: ["6–8 PM"],
+            thu: ["6–8 PM"],
+            fri: ["6–8 PM"],
+            sat: ["6–8 PM"],
+            sun: [],
+        },
     },
     {
         id: "juneja",
@@ -47,8 +86,18 @@ export const DOCTORS = [
         initials: "IJ",
         photo: null,
         spec: "doc.junejaSpec",
+        role: "doc.junejaRole",
         time: "doc.junejaTime",
         dept: "/departments/radiology",
+        schedule: {
+            mon: ["6–8 PM"],
+            tue: ["6–8 PM"],
+            wed: ["6–8 PM"],
+            thu: ["6–8 PM"],
+            fri: ["6–8 PM"],
+            sat: ["6–8 PM"],
+            sun: [],
+        },
     },
     {
         id: "raina",
@@ -56,8 +105,10 @@ export const DOCTORS = [
         initials: "DR",
         photo: null,
         spec: "doc.rainaSpec",
+        role: "doc.rainaRole",
         time: "doc.rainaTime",
         dept: "/departments/ent",
+        byAppointment: true,
     },
     {
         id: "yadav",
@@ -65,7 +116,9 @@ export const DOCTORS = [
         initials: "TY",
         photo: null,
         spec: "doc.yadavSpec",
+        role: "doc.yadavRole",
         time: "doc.yadavTime",
         dept: "/departments/psychiatry",
+        byAppointment: true,
     },
 ];
