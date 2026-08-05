@@ -33,7 +33,7 @@ const Navbar = () => {
     }, [open]);
 
     return (
-        <header className={`fixed top-0 inset-x-0 z-50 bg-[#FAFAFA]/85 backdrop-blur-xl border-b border-teal-900/10 transition-shadow duration-300 ${scrolled ? "shadow-lg shadow-teal-900/10" : ""}`}>
+        <header id="site-header" className={`fixed top-0 inset-x-0 z-50 bg-[#FAFAFA]/85 backdrop-blur-xl border-b border-teal-900/10 transition-shadow duration-300 ${scrolled ? "shadow-lg shadow-teal-900/10" : ""}`}>
             <div className={`max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between transition-all duration-300 ${scrolled ? "h-16" : "h-20"}`}>
                 <Link to="/" data-testid="nav-logo" className="flex items-center gap-3 group">
                     <span className="w-10 h-10 rounded-full bg-[#042F2E] text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105">

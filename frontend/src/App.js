@@ -6,6 +6,7 @@ import { MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FestivalBanner from "@/components/FestivalBanner";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { AuthProvider } from "@/context/AuthContext";
@@ -64,6 +65,7 @@ function App() {
                     <SkipLink />
                     <ScrollToTop />
                     <ScrollProgress />
+                    <FestivalBanner />
                     <Navbar />
                     <ErrorBoundary>
                         <Routes>

@@ -418,6 +418,36 @@ async def update_appointment_status(appt_id: str, input: StatusUpdate, user: Ann
     return Appointment(**res)
 
 
+class FestivalNoticeInput(BaseModel):
+    enabled: bool
+    message_en: str = Field(default="", max_length=300)
+    message_hi: str = Field(default="", max_length=300)
+
+
+@api_router.get("/settings/festival-notice")
+async def get_festival_notice():
+    doc = await db.settings.find_one({"key": "festival_notice"})
+    if not doc or not doc.get("enabled"):
+        return {"enabled": False, "message_en": "", "message_hi": ""}
+    return {"enabled": True, "message_en": doc.get("message_en", ""), "message_hi": doc.get("message_hi", "")}
+
+
+@api_router.put("/settings/festival-notice")
+async def put_festival_notice(input: FestivalNoticeInput, user: Annotated[dict, Depends(get_current_user)]):
+    await db.settings.update_one(
+        {"key": "festival_notice"},
+        {"$set": {
+            "key": "festival_notice",
+            "enabled": input.enabled,
+            "message_en": input.message_en.strip(),
+            "message_hi": input.message_hi.strip(),
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+        }},
+        upsert=True,
+    )
+    return {"enabled": input.enabled}
+
+
 app.include_router(api_router)
 
 

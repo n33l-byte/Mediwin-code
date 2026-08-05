@@ -112,6 +112,17 @@ body {
     overflow-x: clip;
 }
 
+/* Festival notice banner: shift fixed chrome and content down when active */
+.festival-banner-on #site-header {
+    top: 2.75rem;
+}
+.festival-banner-on [data-testid="scroll-progress"] {
+    top: 2.75rem;
+}
+.festival-banner-on #main-content {
+    margin-top: 2.75rem;
+}
+
 html.lenis,
 html.lenis body {
     height: auto;

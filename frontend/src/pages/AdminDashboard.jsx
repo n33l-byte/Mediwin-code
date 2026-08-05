@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { CalendarDays, LogOut, Phone, RefreshCw, Users } from "lucide-react";
+import { CalendarDays, LogOut, Megaphone, Phone, RefreshCw, Users } from "lucide-react";
+import { toast } from "sonner";
+import { Switch } from "@/components/ui/switch";
+import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/AuthContext";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -16,6 +19,8 @@ const STATUS_LABELS = { new: "New", confirmed: "Confirmed", done: "Done" };
 const AdminDashboard = () => {
     const [appointments, setAppointments] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [notice, setNotice] = useState({ enabled: false, message_en: "", message_hi: "" });
+    const [noticeSaving, setNoticeSaving] = useState(false);
     const { setUser } = useAuth();
     const navigate = useNavigate();
 
@@ -31,9 +36,29 @@ const AdminDashboard = () => {
         }
     };
 
+    const loadNotice = async () => {
+        try {
+            const { data } = await axios.get(`${API}/settings/festival-notice`, { withCredentials: true });
+            setNotice({ enabled: data.enabled, message_en: data.message_en || "", message_hi: data.message_hi || "" });
+        } catch {}
+    };
+
     useEffect(() => {
         load();
+        loadNotice();
     }, []);
+
+    const saveNotice = async () => {
+        setNoticeSaving(true);
+        try {
+            await axios.put(`${API}/settings/festival-notice`, notice, { withCredentials: true });
+            toast.success(notice.enabled ? "Festival notice is now ON — visible on the website." : "Festival notice turned off.");
+        } catch {
+            toast.error("Could not save the notice. Please try again.");
+        } finally {
+            setNoticeSaving(false);
+        }
+    };
 
     const markStatus = async (id, status) => {
         try {
@@ -83,6 +108,51 @@ const AdminDashboard = () => {
                         </p>
                         <p className="mt-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Latest request</p>
                     </div>
+                </div>
+
+                <div className="bg-white border border-teal-900/10 rounded-xl p-8 mb-12" data-testid="festival-notice-card">
+                    <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div className="flex items-center gap-3">
+                            <Megaphone className="w-6 h-6 text-teal-700" />
+                            <div>
+                                <h2 className="font-display text-xl font-bold tracking-tight text-[#042F2E]">Festival Hours Notice</h2>
+                                <p className="text-sm font-medium text-slate-500">Show a banner on the website when OPD timings change for a festival.</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                            <span className={`text-xs font-bold uppercase tracking-[0.15em] ${notice.enabled ? "text-teal-700" : "text-slate-400"}`} data-testid="festival-notice-state">
+                                {notice.enabled ? "On" : "Off"}
+                            </span>
+                            <Switch
+                                checked={notice.enabled}
+                                onCheckedChange={(v) => setNotice({ ...notice, enabled: v })}
+                                data-testid="festival-notice-toggle"
+                                aria-label="Toggle festival notice"
+                            />
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <Input
+                            value={notice.message_en}
+                            onChange={(e) => setNotice({ ...notice, message_en: e.target.value })}
+                            placeholder="English message (default: Festival hours: OPD timings may differ today…)"
+                            maxLength={300}
+                            data-testid="festival-notice-message-en"
+                            className="h-12 rounded-lg border-teal-900/15 focus-visible:ring-teal-700 font-medium"
+                        />
+                        <Input
+                            value={notice.message_hi}
+                            onChange={(e) => setNotice({ ...notice, message_hi: e.target.value })}
+                            placeholder="हिंदी संदेश (खाली छोड़ने पर डिफ़ॉल्ट दिखेगा)"
+                            maxLength={300}
+                            data-testid="festival-notice-message-hi"
+                            className="h-12 rounded-lg border-teal-900/15 focus-visible:ring-teal-700 font-medium"
+                        />
+                    </div>
+                    <button onClick={saveNotice} disabled={noticeSaving} data-testid="festival-notice-save"
+                        className="inline-flex items-center gap-2 bg-teal-700 hover:bg-[#042F2E] disabled:opacity-60 text-white font-bold px-6 py-3 rounded-full transition-colors active:scale-95">
+                        {noticeSaving ? "Saving…" : "Save Notice"}
+                    </button>
                 </div>
 
                 {loading ? (
