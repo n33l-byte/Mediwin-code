@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Lenis from "lenis";
@@ -11,17 +11,25 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { AuthProvider } from "@/context/AuthContext";
 import { LangProvider, useLang } from "@/context/LanguageContext";
-import AdminLogin from "@/pages/AdminLogin";
-import AdminDashboard from "@/pages/AdminDashboard";
-import Department from "@/pages/Department";
-import Timings from "@/pages/Timings";
-import NotFound from "@/pages/NotFound";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import ScrollProgress from "@/components/ScrollProgress";
 import Home from "@/pages/Home";
-import About from "@/pages/About";
-import Services from "@/pages/Services";
-import Contact from "@/pages/Contact";
+
+const About = lazy(() => import("@/pages/About"));
+const Services = lazy(() => import("@/pages/Services"));
+const Contact = lazy(() => import("@/pages/Contact"));
+const Department = lazy(() => import("@/pages/Department"));
+const Timings = lazy(() => import("@/pages/Timings"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
+const AdminLogin = lazy(() => import("@/pages/AdminLogin"));
+const AdminDashboard = lazy(() => import("@/pages/AdminDashboard"));
+
+const RouteFallback = () => (
+    <div className="min-h-[60vh] flex items-center justify-center" role="status" aria-live="polite">
+        <span className="sr-only">Loading…</span>
+        <div className="w-10 h-10 rounded-full border-2 border-teal-700/20 border-t-teal-700 animate-spin" aria-hidden="true" />
+    </div>
+);
 
 const ScrollToTop = () => {
     const { pathname } = useLocation();
@@ -68,6 +76,7 @@ function App() {
                     <FestivalBanner />
                     <Navbar />
                     <ErrorBoundary>
+                        <Suspense fallback={<RouteFallback />}>
                         <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/about" element={<About />} />
@@ -84,6 +93,7 @@ function App() {
                         <Route path="/admin" element={<AdminLogin />} />
                         <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
                         </Routes>
+                        </Suspense>
                     </ErrorBoundary>
                     <Footer />
                     <WhatsAppButton />
