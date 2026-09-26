@@ -513,12 +513,48 @@
     .vinyl{width:110px;height:110px}
   }
 
+  /* ---------- motion polish ---------- */
+  /* Uses the individual `translate` / `scale` properties so it never fights the
+     rotate/hover `transform`s already on these elements. */
+  @keyframes reveal-up{from{opacity:0;translate:0 20px}to{opacity:1;translate:none}}
+  @keyframes deco-in{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
+  @keyframes step-out-l{to{opacity:0;translate:-14px 0}}
+  @keyframes step-out-r{to{opacity:0;translate:14px 0}}
+  @keyframes step-in-r{from{opacity:0;translate:14px 0}}
+  @keyframes step-in-l{from{opacity:0;translate:-14px 0}}
+
+  /* scroll reveal: only hidden when JS has confirmed IntersectionObserver + motion are OK */
+  .has-reveal .reveal:not(.in){opacity:0}
+  .has-reveal .reveal.in{animation:reveal-up .5s cubic-bezier(.22,.61,.36,1) var(--d,0ms) both}
+
+  /* header gains depth once the page has scrolled */
+  .site-header{box-shadow:0 10px 24px -14px rgba(59,36,24,0);transition:box-shadow .2s ease}
+  .site-header.scrolled{box-shadow:0 10px 24px -14px rgba(59,36,24,.45)}
+
+  /* hero decor staggers in on load */
+  .vinyl{animation:deco-in .6s cubic-bezier(.2,.8,.2,1) 0ms both,spin 9s linear infinite}
+  .polaroid{animation:deco-in .6s cubic-bezier(.2,.8,.2,1) 120ms both}
+  .stamp{animation:deco-in .6s cubic-bezier(.2,.8,.2,1) 240ms both}
+
+  /* order modal step transitions */
+  .whop-body.step-out{animation:step-out-l .16s ease-in both;pointer-events:none}
+  .whop-body.step-out.back{animation-name:step-out-r}
+  .whop-body.step-in{animation:step-in-r .2s ease-out both}
+  .whop-body.step-in.back{animation-name:step-in-l}
+
+  @media print{.has-reveal .reveal:not(.in){opacity:1}}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important;transition:none !important}
     .btn:hover,.sig-card:hover,.food-item:hover,.receipt:hover,.chip:hover,.ig:hover,.cart-item:hover{transform:none}
   }
 </style>
+<script>
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("has-reveal");
+  }
+</script>
 </head>
 <body>
 
@@ -1012,6 +1048,49 @@
     else img.addEventListener("error", function(){ hideBroken(img); });
   });
 
+  // header shadow once scrolled past ~40px (rAF-throttled, passive)
+  var header = document.querySelector(".site-header");
+  var ticking = false;
+  function syncHeader(){
+    header.classList.toggle("scrolled", window.scrollY > 40);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(syncHeader); }
+  }, {passive:true});
+  syncHeader();
+
+  // scroll reveal (skipped entirely when the head script didn't opt in)
+  if(document.documentElement.classList.contains("has-reveal")){
+    var targets = document.querySelectorAll(
+      "main section:not(.hero) .eyebrow, .section-title, .block-title," +
+      " .concept-copy > p:not(.eyebrow), .screentime, .typewriter-card," +
+      " .sig-card, .sig-feature, .receipt, .swap, .food-item"
+    );
+    var io = new IntersectionObserver(function(entries){
+      var batches = new Map();
+      entries.forEach(function(e){
+        // reveal anything already scrolled past (e.g. reload mid-page) with no delay
+        var above = !e.isIntersecting && e.boundingClientRect.bottom < 0;
+        if(!e.isIntersecting && !above) return;
+        io.unobserve(e.target);
+        if(above){ e.target.classList.add("in"); return; }
+        var p = e.target.parentElement;
+        if(!batches.has(p)) batches.set(p, []);
+        batches.get(p).push(e.target);
+      });
+      // stagger siblings that enter together, 60ms apart (capped so long lists don't drag)
+      batches.forEach(function(list){
+        list.sort(function(a, b){ return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+        list.forEach(function(el, i){
+          el.style.setProperty("--d", Math.min(i, 6) * 60 + "ms");
+          el.classList.add("in");
+        });
+      });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:0});
+    targets.forEach(function(el){ el.classList.add("reveal"); io.observe(el); });
+  }
+
   document.getElementById("yr").textContent = new Date().getFullYear();
 
   // mobile nav
@@ -1073,7 +1152,32 @@
     totals();
   });
 
-  function step(n){
+  var reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  var stepTimer = null;
+  function currentStep(){
+    var vis = modal.querySelector("[data-step]:not([hidden])");
+    return vis ? +vis.dataset.step : 0;
+  }
+  // Fade/slide the outgoing step, then run the original step logic and fade the new one in.
+  function step(n, instant){
+    var from = currentStep();
+    clearTimeout(stepTimer);
+    modal.querySelectorAll(".whop-body").forEach(function(b){ b.classList.remove("step-out", "step-in", "back"); });
+    if(instant || !from || from === n || reduceMotion.matches){ applyStep(n); return; }
+    var back = n < from;
+    var oldEl = modal.querySelector('[data-step="'+from+'"]');
+    oldEl.classList.add("step-out");
+    oldEl.classList.toggle("back", back);
+    stepTimer = setTimeout(function(){
+      oldEl.classList.remove("step-out", "back");
+      applyStep(n);
+      var newEl = modal.querySelector('[data-step="'+n+'"]');
+      newEl.classList.add("step-in");
+      newEl.classList.toggle("back", back);
+      stepTimer = setTimeout(function(){ newEl.classList.remove("step-in", "back"); }, 220);
+    }, 160);
+  }
+  function applyStep(n){
     modal.querySelectorAll("[data-step]").forEach(function(s){ s.hidden = s.dataset.step !== String(n); });
     bars.forEach(function(b,i){ b.classList.toggle("on", i < n); });
     modal.querySelector(".whop").scrollTop = 0;
@@ -1083,12 +1187,13 @@
   function open(e){
     if(e) e.preventDefault();
     lastFocus = document.activeElement;
-    render(); step(1);
+    render(); step(1, true);
     modal.classList.add("open"); modal.setAttribute("aria-hidden","false");
     document.body.style.overflow = "hidden";
     modal.querySelector(".x").focus();
   }
   function close(){
+    clearTimeout(stepTimer);
     modal.classList.remove("open"); modal.setAttribute("aria-hidden","true");
     document.body.style.overflow = "";
     if(lastFocus) lastFocus.focus();
